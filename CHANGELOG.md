@@ -15,6 +15,11 @@
   letting go, then use the selection box in Direct Selection to resize or
   rotate it. Click away to go back to the Brush or Pencil. Strokes that
   aren't close to a standard shape stay smoothed.
+- **Notify When Done** in the Agent panel's ≡ menu (or **Settings › Agent**)
+  tells you when an agent finishes, asks a question, runs out of time or
+  stops with an error while ZigZag is in the background: with the app icon
+  or a silent banner.
+  It's off until you turn it on.
 
 ## 0.1.28 — 2026-12-24
 
