@@ -44,7 +44,7 @@ In PowerShell: `Get-FileHash .\BERNINAEmbroiderySoftware_ARTLink_V9.0.2_Aug2021.
 
 1. On the machine, go to embroidery mode and open the screen that shows the **folders with designs**. On other screens it may refuse the design.
 2. In ZigZag, choose **BERNINA B 590** as your machine: **Machine** in the Document panel, under BERNINA.
-3. Choose **File › Send to Machine…** (or the toolbar's Send button), then click **Send Design** beside the machine. ZigZag doesn't contact the machine before that, so the window doesn't say whether it's connected.
+3. Choose **File › Send to Machine…** (or the toolbar's Send button), then click **Send** beside the machine. ZigZag doesn't contact the machine before that, so the window doesn't say whether it's connected.
 4. The design opens on the machine's screen. Check its size and colors before you sew.
 
 The design is sent as an EXP file with its thread colors. Its name on the machine can have unaccented letters, digits, - and _, at most 24 characters. ZigZag changes a name that has anything else (`Blå rose` becomes `Blaa-rose`), and shows the new one beside the machine.
@@ -71,7 +71,7 @@ An `.exp` is sent as it is, with the `.inf` beside it for its thread colors.
 | The machine doesn't take designs on the screen it's showing. | Open the screen that shows the folders with designs and send again. (This is the machine's code 25.) |
 | The machine is set to sewing. | Switch it to embroidery. |
 | The machine is busy. | Wait until it's done, or stop what it's doing. |
-| There's already a design called … on the machine | Change **Name on the machine**, where ZigZag suggests one such as `logo-2`, and click **Send Design** again. ZigZag doesn't replace designs. |
+| There's already a design called … on the machine | Change **Name on the machine**, where ZigZag suggests one such as `logo-2`, and click **Send** again. ZigZag doesn't replace designs. |
 | The design may or may not have arrived | The connection was lost, or no answer came, after sending began. Look for the design on the machine before you send it again. ZigZag never sends it again by itself. |
 | The machine couldn't save the design (code …) | Its memory may be full. Make room on it and try again. |
 | The design has … stitches (or color blocks), more than … | Split it into smaller designs. |
