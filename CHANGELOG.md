@@ -2,6 +2,7 @@
 
 ## 0.1.29 — unreleased
 
+- Agents: MCP replies under 32 KB are now chunked, like larger ones.
 - The **Curvature** tool previews the curve a click will leave: it runs
   through the snapped point under the pointer, marks that pending point
   (round for smooth, square for a corner), and shows the real curvature
