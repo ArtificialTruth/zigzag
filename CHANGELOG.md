@@ -2,7 +2,8 @@
 
 ## 0.1.29 — unreleased
 
-- Agents: MCP replies under 32 KB are now chunked, like larger ones.
+- Agents can connect on Windows PCs where another program was damaging
+  ZigZag's replies on their way.
 - The **Curvature** tool previews the curve a click will leave: it runs
   through the snapped point under the pointer, marks that pending point
   (round for smooth, square for a corner), and shows the real curvature
