@@ -302,6 +302,7 @@ fn respond(req: tiny_http::Request, status: u16, body: Option<Value>) {
     let mut resp = match body {
         Some(v) => tiny_http::Response::from_string(v.to_string())
             .with_status_code(status)
+            .with_chunked_threshold(0)
             .boxed(),
         None => tiny_http::Response::empty(status).boxed(),
     };
