@@ -491,7 +491,7 @@ msgstr "Konturfyld"
 
 #: src/studio/commands.rs src/studio/widgets.rs
 msgid "Blanket"
-msgstr "Tæppesting"
+msgstr "Tungesting"
 
 #: src/studio/commands.rs src/studio/widgets.rs
 msgid "Appliqué"
