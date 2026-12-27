@@ -871,6 +871,118 @@ msgstr "Wi-Fi（Brother Wireless LAN）"
 msgid "USB cable (Brother, Baby Lock)"
 msgstr "USB ケーブル（Brother、Baby Lock）"
 
+#: src/machine/profile.rs
+msgid "USB cable (BERNINA, on Windows)"
+msgstr "USB ケーブル（BERNINA、Windows のみ）"
+
+#: src/machine/bernina.rs
+msgid "Can't reach the machine. Check that it's on and that its USB cable is plugged in, and that BERNINA's Universal Communication Server (installed with ARTlink) is running on this computer."
+msgstr "ミシンに接続できません。電源が入っているか、USB ケーブルがつながっているか、BERNINA の Universal Communication Server（ARTlink と一緒にインストールされます）がこのコンピュータで動いているか確認してください。"
+
+#: src/machine/bernina.rs
+msgid "Can't connect to BERNINA's Universal Communication Server on this computer: {error}. Restart the computer and try again."
+msgstr "このコンピュータの BERNINA Universal Communication Server に接続できません：{error}。コンピュータを再起動して、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't answer. Another program is probably using it: quit ARTlink and other BERNINA programs, then try again."
+msgstr "ミシンが応答しません。ほかのプログラムが使っている可能性があります。ARTlink などの BERNINA のプログラムを終了して、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine stopped answering, so nothing was sent. Check that it's on and not showing a message, then try again."
+msgstr "ミシンの応答が止まったため、何も送信していません。電源が入っていて、メッセージが表示されていないことを確認して、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost before the design was sent. Check the USB cable and try again."
+msgstr "デザインを送信する前にミシンとの接続が切れました。USB ケーブルを確認して、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost while sending. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "送信中にミシンとの接続が切れました。デザインが届いたかどうかは不明です。もう一度送信する前に、ミシンで確認してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine didn't confirm the design in time. It may or may not have arrived: look for it on the machine before sending it again."
+msgstr "時間内にミシンからデザインの確認が返りませんでした。届いたかどうかは不明です。もう一度送信する前に、ミシンで確認してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer to the design couldn't be read. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "デザインに対するミシンの応答を読み取れませんでした。届いたかどうかは不明です。もう一度送信する前に、ミシンで確認してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine is set to sewing. Switch it to embroidery and try again."
+msgstr "ミシンが縫製モードになっています。刺しゅうに切り替えて、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine isn't ready for embroidery (it reports “{mode}”). Switch it to embroidery and try again."
+msgstr "ミシンは刺しゅうの準備ができていません（「{mode}」と報告）。刺しゅうに切り替えて、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine is busy. Wait until it's done, or stop what it's doing, then try again."
+msgstr "ミシンは使用中です。終わるまで待つか、動作を止めてから、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "There's already a design called {name} on the machine, and ZigZag doesn't replace it. Send this one under another name."
+msgstr "{name} という名前のデザインがすでにミシンにあり、ZigZag は置き換えません。別の名前で送信してください。"
+
+#: src/machine/bernina.rs
+msgid "The design has {count} stitches, more than the {limit} ZigZag sends to this machine. Split it into smaller designs."
+msgstr "デザインは {count} 針で、ZigZag がこのミシンに送信できる {limit} 針を超えています。小さなデザインに分けてください。"
+
+#: src/machine/bernina.rs
+msgid "The design has {count} color blocks, more than the {limit} ZigZag sends to this machine. Use fewer, or split the design."
+msgstr "デザインの色ブロックは {count} 個で、ZigZag がこのミシンに送信できる {limit} 個を超えています。減らすか、デザインを分けてください。"
+
+#: src/machine/bernina.rs
+msgid "The design's file is too large to send. Split it into smaller designs."
+msgstr "デザインのファイルが大きすぎて送信できません。小さなデザインに分けてください。"
+
+#: src/machine/bernina.rs src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "There's nothing to sew yet."
+msgstr "まだ縫うものがありません。"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design without saying why. Turn it off and on, then try again."
+msgstr "ミシンが理由を示さずにデザインを拒否しました。電源を入れ直して、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "BERNINA's Universal Communication Server reported an error. Unplug the USB cable, plug it in again, and try again."
+msgstr "BERNINA の Universal Communication Server がエラーを報告しました。USB ケーブルを抜いて差し直し、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer couldn't be read, so nothing was sent. This may be a model or firmware ZigZag doesn't know. Export the design to a USB stick instead."
+msgstr "ミシンの応答を読み取れなかったため、何も送信していません。ZigZag が知らない機種かファームウェアかもしれません。代わりにデザインを USB メモリに書き出してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer was too long to be right, so nothing was sent. Turn the machine off and on, then try again."
+msgstr "ミシンの応答が長すぎて正しくないため、何も送信していません。ミシンの電源を入れ直して、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer came in several parts, which ZigZag can't read yet, so nothing was sent. Export the design to a USB stick instead."
+msgstr "ミシンの応答が複数に分かれて届きました。ZigZag はまだこれを読み取れないため、何も送信していません。代わりにデザインを USB メモリに書き出してください。"
+
+#: src/machine/bernina.rs src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
+msgid "Stopped"
+msgstr "停止"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design (code {code}). Turn it off and on, then try again. If that doesn't help, export the design to a USB stick."
+msgstr "ミシンがデザインを拒否しました（コード {code}）。電源を入れ直して、もう一度試してください。それでもだめなら、デザインを USB メモリに書き出してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't read the design (code {code}). Export it to a USB stick instead."
+msgstr "ミシンがデザインを読み取れませんでした（コード {code}）。代わりに USB メモリに書き出してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't save the design (code {code}). Its memory may be full: make room on it, then try again."
+msgstr "ミシンがデザインを保存できませんでした（コード {code}）。メモリがいっぱいかもしれません。空きを作って、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't find the folder the design goes in (code {code}). Turn it off and on, then try again."
+msgstr "ミシンがデザインを入れるフォルダを見つけられませんでした（コード {code}）。電源を入れ直して、もう一度試してください。"
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't take designs on the screen it's showing. Open the screen that shows the folders with designs on the machine and try again."
+msgstr "ミシンは、今表示している画面ではデザインを受け取れません。ミシンでデザインのフォルダが並ぶ画面を開いて、もう一度試してください。"
+
 #: src/machine/protocol.rs
 msgid "Needs homing"
 msgstr "初期位置への移動が必要"
@@ -1050,10 +1162,6 @@ msgstr "糸替え待ち"
 #: src/machine/protocol.rs src/studio/rehearse.rs src/studio/sew.rs
 msgid "Paused"
 msgstr "一時停止中"
-
-#: src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
-msgid "Stopped"
-msgstr "停止"
 
 #: src/machine/protocol.rs
 msgid "Moving the hoop clear"
@@ -9651,10 +9759,6 @@ msgid "Simulation"
 msgstr "シミュレーション"
 
 #: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
-msgid "There's nothing to sew yet."
-msgstr "まだ縫うものがありません。"
-
-#: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
 msgid "Too big for the hoop."
 msgstr "枠に対して大きすぎます。"
 
@@ -13915,6 +14019,10 @@ msgstr "このネットワークでのみ接続できます"
 msgid "Not found"
 msgstr "見つかりません"
 
+#: src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "This machine takes one design at a time."
+msgstr "このミシンは一度に 1 つのデザインだけ受け取ります。"
+
 #: src/studio/wlan.rs
 msgid "Ejecting…"
 msgstr "取り出し中…"
@@ -14076,6 +14184,18 @@ msgid "Every address on this computer's network was asked whether it's a machine
 msgstr "このコンピュータのネットワーク上のすべてのアドレスに、デザインを受け取るミシンかどうかを問い合わせました。直前に検索したネットワークはすぐに応答します。"
 
 #: src/studio/wlan.rs
+msgid "USB cable · its name there: {name}"
+msgstr "USB ケーブル · ミシンでの名前：{name}"
+
+#: src/studio/wlan.rs
+msgid "USB cable"
+msgstr "USB ケーブル"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the screen that shows the folders with designs, and quit ARTlink. Then Send."
+msgstr "ミシンでデザインのフォルダが並ぶ画面を開き、ARTlink を終了してから、送信してください。"
+
+#: src/studio/wlan.rs
 msgid "e.g. 192.168.1.50"
 msgstr "例：192.168.1.50"
 
@@ -14133,12 +14253,16 @@ msgid "In its Wi-Fi pocket as {file}, sent as {sent}"
 msgstr "Wi-Fi ポケットに {file} として保存（{sent} として送信）"
 
 #: src/studio/wlan.rs
-msgid "On the machine, open the designs from the computer and pick it."
-msgstr "ミシンで、コンピュータからの模様を開いて選んでください。"
+msgid "The design is open on the machine's screen."
+msgstr "デザインはミシンの画面に開いています。"
 
 #: src/studio/wlan.rs
 msgid "Thread the first color, hoop, and sew."
 msgstr "最初の色の糸を通し、枠をセットして縫ってください。"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the designs from the computer and pick it."
+msgstr "ミシンで、コンピュータからの模様を開いて選んでください。"
 
 #: src/studio/wlan.rs
 msgid "Eject before unplugging the cable."
@@ -14167,6 +14291,10 @@ msgstr "取り出す"
 #: src/studio/wlan.rs
 msgid "Couldn't eject it: {error}"
 msgstr "取り出せませんでした：{error}"
+
+#: src/studio/wlan.rs
+msgid "Name on the machine"
+msgstr "ミシンでの名前"
 
 #: src/studio/wlan.rs
 msgid "Didn't send: {error}"
@@ -14232,10 +14360,6 @@ msgstr "検索を続けています…"
 #: src/studio/wlan.rs
 msgid "USB cable · {size} free"
 msgstr "USB ケーブル · 空き {size}"
-
-#: src/studio/wlan.rs
-msgid "USB cable"
-msgstr "USB ケーブル"
 
 #: src/studio/wlan.rs
 msgid "Test Connection"

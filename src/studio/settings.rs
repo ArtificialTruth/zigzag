@@ -1968,7 +1968,7 @@ impl Studio {
                     .width(FIELD_W)
                     .show_ui(ui, |ui| {
                         ui.selectable_value(&mut p.link, None, link_name(None));
-                        for (id, label) in profile::LINKS {
+                        for (id, label) in profile::LINKS.into_iter().filter(|l| crate::machines::link_works_here(l.0)) {
                             ui.selectable_value(&mut p.link, Some(id), tr(label));
                         }
                     })

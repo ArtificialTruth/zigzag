@@ -871,6 +871,118 @@ msgstr "Wi-Fi (Brother Wireless LAN)"
 msgid "USB cable (Brother, Baby Lock)"
 msgstr "USB kablosu (Brother, Baby Lock)"
 
+#: src/machine/profile.rs
+msgid "USB cable (BERNINA, on Windows)"
+msgstr "USB kablosu (BERNINA, Windows’ta)"
+
+#: src/machine/bernina.rs
+msgid "Can't reach the machine. Check that it's on and that its USB cable is plugged in, and that BERNINA's Universal Communication Server (installed with ARTlink) is running on this computer."
+msgstr "Makineye ulaşılamıyor. Açık olduğunu, USB kablosunun takılı olduğunu ve BERNINA’nın Universal Communication Server’ının (ARTlink ile kurulur) bu bilgisayarda çalıştığını kontrol edin."
+
+#: src/machine/bernina.rs
+msgid "Can't connect to BERNINA's Universal Communication Server on this computer: {error}. Restart the computer and try again."
+msgstr "Bu bilgisayarda BERNINA’nın Universal Communication Server’ına bağlanılamıyor: {error}. Bilgisayarı yeniden başlatıp tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't answer. Another program is probably using it: quit ARTlink and other BERNINA programs, then try again."
+msgstr "Makine yanıt vermiyor. Büyük olasılıkla başka bir program kullanıyor: ARTlink’i ve diğer BERNINA programlarını kapatıp tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine stopped answering, so nothing was sent. Check that it's on and not showing a message, then try again."
+msgstr "Makine yanıt vermeyi kesti, bu yüzden hiçbir şey gönderilmedi. Açık olduğunu ve bir ileti göstermediğini kontrol edip tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost before the design was sent. Check the USB cable and try again."
+msgstr "Tasarım gönderilmeden önce makineyle bağlantı koptu. USB kablosunu kontrol edip tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost while sending. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "Gönderim sırasında makineyle bağlantı koptu. Tasarımın ulaşıp ulaşmadığı bilinmiyor: yeniden göndermeden önce makinede arayın."
+
+#: src/machine/bernina.rs
+msgid "The machine didn't confirm the design in time. It may or may not have arrived: look for it on the machine before sending it again."
+msgstr "Makine tasarımı zamanında onaylamadı. Ulaşıp ulaşmadığı bilinmiyor: yeniden göndermeden önce makinede arayın."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer to the design couldn't be read. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "Makinenin tasarıma verdiği yanıt okunamadı. Tasarımın ulaşıp ulaşmadığı bilinmiyor: yeniden göndermeden önce makinede arayın."
+
+#: src/machine/bernina.rs
+msgid "The machine is set to sewing. Switch it to embroidery and try again."
+msgstr "Makine dikişe ayarlı. Nakışa geçirip tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine isn't ready for embroidery (it reports “{mode}”). Switch it to embroidery and try again."
+msgstr "Makine nakışa hazır değil (“{mode}” bildiriyor). Nakışa geçirip tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine is busy. Wait until it's done, or stop what it's doing, then try again."
+msgstr "Makine meşgul. Bitirmesini bekleyin veya yaptığı işi durdurun, sonra tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "There's already a design called {name} on the machine, and ZigZag doesn't replace it. Send this one under another name."
+msgstr "Makinede {name} adlı bir tasarım zaten var ve ZigZag onun yerine yazmaz. Bunu başka bir adla gönderin."
+
+#: src/machine/bernina.rs
+msgid "The design has {count} stitches, more than the {limit} ZigZag sends to this machine. Split it into smaller designs."
+msgstr "Tasarımda {count} dikiş var; ZigZag bu makineye en fazla {limit} gönderir. Daha küçük tasarımlara bölün."
+
+#: src/machine/bernina.rs
+msgid "The design has {count} color blocks, more than the {limit} ZigZag sends to this machine. Use fewer, or split the design."
+msgstr "Tasarımda {count} renk bloğu var; ZigZag bu makineye en fazla {limit} gönderir. Daha az kullanın veya tasarımı bölün."
+
+#: src/machine/bernina.rs
+msgid "The design's file is too large to send. Split it into smaller designs."
+msgstr "Tasarımın dosyası göndermek için çok büyük. Daha küçük tasarımlara bölün."
+
+#: src/machine/bernina.rs src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "There's nothing to sew yet."
+msgstr "Henüz dikilecek bir şey yok."
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design without saying why. Turn it off and on, then try again."
+msgstr "Makine nedenini söylemeden tasarımı reddetti. Kapatıp açın, sonra tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "BERNINA's Universal Communication Server reported an error. Unplug the USB cable, plug it in again, and try again."
+msgstr "BERNINA’nın Universal Communication Server’ı bir hata bildirdi. USB kablosunu çıkarıp yeniden takın ve tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer couldn't be read, so nothing was sent. This may be a model or firmware ZigZag doesn't know. Export the design to a USB stick instead."
+msgstr "Makinenin yanıtı okunamadı, bu yüzden hiçbir şey gönderilmedi. ZigZag’in bilmediği bir model veya donanım yazılımı olabilir. Bunun yerine tasarımı bir USB belleğe aktarın."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer was too long to be right, so nothing was sent. Turn the machine off and on, then try again."
+msgstr "Makinenin yanıtı doğru olamayacak kadar uzundu, bu yüzden hiçbir şey gönderilmedi. Makineyi kapatıp açın, sonra tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer came in several parts, which ZigZag can't read yet, so nothing was sent. Export the design to a USB stick instead."
+msgstr "Makinenin yanıtı birkaç parça hâlinde geldi; ZigZag bunu henüz okuyamıyor, bu yüzden hiçbir şey gönderilmedi. Bunun yerine tasarımı bir USB belleğe aktarın."
+
+#: src/machine/bernina.rs src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
+msgid "Stopped"
+msgstr "Durduruldu"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design (code {code}). Turn it off and on, then try again. If that doesn't help, export the design to a USB stick."
+msgstr "Makine tasarımı reddetti (kod {code}). Kapatıp açın, sonra tekrar deneyin. İşe yaramazsa tasarımı bir USB belleğe aktarın."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't read the design (code {code}). Export it to a USB stick instead."
+msgstr "Makine tasarımı okuyamadı (kod {code}). Bunun yerine onu bir USB belleğe aktarın."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't save the design (code {code}). Its memory may be full: make room on it, then try again."
+msgstr "Makine tasarımı kaydedemedi (kod {code}). Belleği dolu olabilir: yer açıp tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't find the folder the design goes in (code {code}). Turn it off and on, then try again."
+msgstr "Makine tasarımın gideceği klasörü bulamadı (kod {code}). Kapatıp açın, sonra tekrar deneyin."
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't take designs on the screen it's showing. Open the screen that shows the folders with designs on the machine and try again."
+msgstr "Makine şu anda gösterdiği ekranda tasarım almıyor. Makinede tasarım klasörlerini gösteren ekranı açıp tekrar deneyin."
+
 #: src/machine/protocol.rs
 msgid "Needs homing"
 msgstr "Başlangıç konumu gerekli"
@@ -1050,10 +1162,6 @@ msgstr "İplik değişimi bekleniyor"
 #: src/machine/protocol.rs src/studio/rehearse.rs src/studio/sew.rs
 msgid "Paused"
 msgstr "Duraklatıldı"
-
-#: src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
-msgid "Stopped"
-msgstr "Durduruldu"
 
 #: src/machine/protocol.rs
 msgid "Moving the hoop clear"
@@ -9776,10 +9884,6 @@ msgid "Simulation"
 msgstr "Simülasyon"
 
 #: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
-msgid "There's nothing to sew yet."
-msgstr "Henüz dikilecek bir şey yok."
-
-#: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
 msgid "Too big for the hoop."
 msgstr "Kasnak için çok büyük."
 
@@ -14067,6 +14171,10 @@ msgstr "Yalnızca bu ağda erişilebilir"
 msgid "Not found"
 msgstr "Bulunamadı"
 
+#: src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "This machine takes one design at a time."
+msgstr "Bu makine aynı anda tek tasarım alır."
+
 #: src/studio/wlan.rs
 msgid "Ejecting…"
 msgstr "Çıkarılıyor…"
@@ -14228,6 +14336,18 @@ msgid "Every address on this computer's network was asked whether it's a machine
 msgstr "Bu bilgisayarın ağındaki her adrese, tasarım alan bir makine olup olmadığı soruldu. Az önce aranan bir ağ hemen yanıt verir."
 
 #: src/studio/wlan.rs
+msgid "USB cable · its name there: {name}"
+msgstr "USB kablosu · oradaki adı: {name}"
+
+#: src/studio/wlan.rs
+msgid "USB cable"
+msgstr "USB kablosu"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the screen that shows the folders with designs, and quit ARTlink. Then Send."
+msgstr "Makinede tasarım klasörlerini gösteren ekranı açın ve ARTlink’i kapatın. Sonra Gönder."
+
+#: src/studio/wlan.rs
 msgid "e.g. 192.168.1.50"
 msgstr "ör. 192.168.1.50"
 
@@ -14286,12 +14406,16 @@ msgid "In its Wi-Fi pocket as {file}, sent as {sent}"
 msgstr "Wi-Fi cebinde, adı: {file}; gönderilen: {sent}"
 
 #: src/studio/wlan.rs
-msgid "On the machine, open the designs from the computer and pick it."
-msgstr "Makinede bilgisayardan gelen tasarımları açın ve onu seçin."
+msgid "The design is open on the machine's screen."
+msgstr "Tasarım makinenin ekranında açık."
 
 #: src/studio/wlan.rs
 msgid "Thread the first color, hoop, and sew."
 msgstr "İlk rengi takın, kasnağa alın ve dikin."
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the designs from the computer and pick it."
+msgstr "Makinede bilgisayardan gelen tasarımları açın ve onu seçin."
 
 #: src/studio/wlan.rs
 msgid "Eject before unplugging the cable."
@@ -14320,6 +14444,10 @@ msgstr "Çıkar"
 #: src/studio/wlan.rs
 msgid "Couldn't eject it: {error}"
 msgstr "Çıkarılamadı: {error}"
+
+#: src/studio/wlan.rs
+msgid "Name on the machine"
+msgstr "Makinedeki adı"
 
 #: src/studio/wlan.rs
 msgid "Didn't send: {error}"
@@ -14385,10 +14513,6 @@ msgstr "Aramaya devam ediliyor…"
 #: src/studio/wlan.rs
 msgid "USB cable · {size} free"
 msgstr "USB kablosu · {size} boş"
-
-#: src/studio/wlan.rs
-msgid "USB cable"
-msgstr "USB kablosu"
 
 #: src/studio/wlan.rs
 msgid "Test Connection"

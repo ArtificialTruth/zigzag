@@ -1,8 +1,9 @@
 //! The Send to Machine window: for a machine that takes a design as a
 //! file and then works it on its own screen. It sends over the local
-//! network to a Brother or Baby Lock machine with Wireless LAN, or to a
+//! network to a Brother or Baby Lock machine with Wireless LAN, to a
 //! USB drive (a stick, or a machine plugged in by its cable that shows up
-//! as one) for any machine whose file ZigZag writes. Unlike the Skitch
+//! as one) for any machine whose file ZigZag writes, or to a BERNINA on
+//! its cable, through its maker's Windows service. Unlike the Skitch
 //! window there's no job to follow: find where to send, check the design
 //! fits, send, and say where it is.
 //!
@@ -10,6 +11,8 @@
 //! sleeping machine answers slowly, a drive can be slow to write); the
 //! window reads the latest [`Snap`].
 
+#[cfg(test)]
+mod bernina_tests;
 mod connect;
 mod queue;
 
@@ -24,7 +27,7 @@ use std::time::{Duration, Instant};
 #[cfg(any(test, debug_assertions))]
 use zigzag::machine::usb::SimDrives;
 use zigzag::machine::usb::{self, Drive, Drives};
-use zigzag::machine::SendStop;
+use zigzag::machine::{SendStop, bernina};
 #[cfg(any(test, debug_assertions))]
 use zigzag::machine::wlan::SimMachine;
 use zigzag::machine::wlan::{self, Found, Memory, Receipt, Wlan};
@@ -58,6 +61,8 @@ pub enum Dest {
     Drive(PathBuf),
     /// A paired ZigZag Connect stick, by its server ID.
     Stick(String),
+    /// The BERNINA on this computer's USB cable (there's one at most).
+    Bernina,
 }
 
 /// The last send.
@@ -119,6 +124,11 @@ pub struct Snap {
     connect_batch: Option<Arc<connect::Batch>>,
     /// The last send.
     pub sent: Option<Sent>,
+    /// Why it didn't go to a BERNINA, to say in the window's language or
+    /// an agent's.
+    pub(crate) bernina_error: Option<bernina::Error>,
+    /// Another name to offer, the design's being taken there.
+    offer_name: Option<String>,
     /// The USB drives plugged in, as last looked.
     pub drives: Vec<Drive>,
     /// Drives have been looked for (so "no drive" can be said).
@@ -145,6 +155,8 @@ impl Snap {
         self.connect_batch = None;
         self.sending = Some(name);
         self.sent = None;
+        self.bernina_error = None;
+        self.offer_name = None;
         self.ejected = None;
         Ok(self.stop.clone())
     }
@@ -165,6 +177,15 @@ impl Snap {
 
     pub fn none_live(&self) -> bool {
         self.live().next().is_none()
+    }
+
+    /// How a send to a BERNINA went.
+    fn end_bernina(&mut self, e: Option<bernina::Error>) {
+        self.offer_name = match &e {
+            Some(bernina::Error::NameTaken(n)) => Some(bernina::next_name(n)),
+            _ => None,
+        };
+        self.bernina_error = e;
     }
 
     pub fn drive(&self, path: &std::path::Path) -> Option<&Drive> {
@@ -269,6 +290,11 @@ pub struct WlanSend {
     /// The network side, kept: it remembers which form each machine's
     /// requests take, so none is asked the wrong way twice.
     wire: std::sync::OnceLock<Wlan>,
+    /// The way to a BERNINA.
+    bernina: bernina::Client,
+    /// What a design is called on a BERNINA when not by its own name,
+    /// which was taken: the design's name, and that one.
+    renamed: Option<(String, String)>,
     /// The page the window's on: Send to Machine itself, or one of the
     /// pages of help that take its place (with a way back).
     pub page: Page,
@@ -321,6 +347,9 @@ impl Default for WlanSend {
             listing: Default::default(),
             looking_since: None,
             wire: Default::default(),
+            // (Tests never reach this computer's own machine.)
+            bernina: if cfg!(test) { bernina::Client::on_port(1) } else { Default::default() },
+            renamed: None,
             page: Page::Main,
             shown_page: Page::Main,
             slide: None,
@@ -569,6 +598,60 @@ impl WlanSend {
                     name,
                     result: r,
                 });
+                ctx.request_repaint();
+            });
+        if let Err(e) = started {
+            self.shared.lock().unwrap().sending = None;
+            return Err(e.to_string());
+        }
+        Ok(())
+    }
+
+    /// What the design called `stem` is called on a BERNINA.
+    pub(crate) fn bernina_name(&self, stem: &str) -> String {
+        let name = self.renamed.as_ref().filter(|r| r.0 == stem).map_or(stem, |r| &r.1);
+        bernina::machine_name(name)
+    }
+
+    /// Call the design `stem` by another name on a BERNINA.
+    pub(crate) fn bernina_rename(&mut self, stem: String, name: &str) {
+        let name = name.trim();
+        let name = name.strip_suffix(".exp").unwrap_or(name);
+        self.renamed = Some((stem, name.to_string()));
+    }
+
+    /// Send the files to the BERNINA called `label`, as `name`.
+    fn send_to_bernina(
+        &mut self,
+        label: String,
+        name: String,
+        files: Vec<(&'static str, Vec<u8>)>,
+        ctx: &egui::Context,
+        shown: bool,
+    ) -> Result<(), String> {
+        if crate::teach::rehearse::stops_at("a design sent to a machine") {
+            return Err("a lesson's rehearsal sends nothing".into());
+        }
+        let file = format!("{name}.exp");
+        let stop = self.shared.lock().unwrap().begin_send(file.clone(), shown)?;
+        let shared = self.shared.clone();
+        let ctx = ctx.clone();
+        let client = self.bernina;
+        let started = std::thread::Builder::new()
+            .name("bernina".into())
+            .spawn(move || {
+                let r = bernina::Package::from_files(&name, files)
+                    .and_then(|design| client.send(&design, &stop, || {}));
+                let mut s = shared.lock().unwrap();
+                s.sending = None;
+                s.sent = Some(Sent {
+                    finished: Instant::now(),
+                    to: Dest::Bernina,
+                    label,
+                    name: file.clone(),
+                    result: r.as_ref().map(|()| Some(file)).map_err(bernina::Error::shown),
+                });
+                s.end_bernina(r.err());
                 ctx.request_repaint();
             });
         if let Err(e) = started {
@@ -1011,6 +1094,9 @@ impl Studio {
     /// Where Send sends: the drive chosen if it's still plugged in, else
     /// the machine on the network chosen if it answered.
     pub(crate) fn wlan_dest(&self, s: &Snap) -> Option<Dest> {
+        if self.sends_bernina() {
+            return Some(Dest::Bernina);
+        }
         if let Some(d) = &self.wlan.drive
             && self.usb_format().is_some()
             && s.drive(d).is_some()
@@ -1024,8 +1110,13 @@ impl Studio {
             .map(|h| Dest::Wifi(h.clone()))
     }
 
+    /// The name of the design the window sends (of several, the first).
+    pub(crate) fn sent_stem(&self) -> String {
+        self.queued_stem().unwrap_or_else(|| self.file_stem())
+    }
+
     /// The design's name, for its file.
-    fn file_stem(&self) -> String {
+    pub(crate) fn file_stem(&self) -> String {
         if self.ed.doc.name.trim().is_empty() {
             "design".to_string()
         } else {
@@ -1116,11 +1207,11 @@ impl Studio {
         out.then(|| said!(shown, tr("Too big for the hoop."), "Too big for the hoop."))
     }
 
-    /// The files for a USB drive, in the machine's format, with what goes
-    /// beside it (BERNINA's `.inf` colors beside an `.exp`).
+    /// The files for a machine on its USB cable, in its format, with what
+    /// goes beside it (BERNINA's `.inf` colors beside an `.exp`).
     fn usb_files(&mut self, shown: bool) -> Result<Vec<(&'static str, Vec<u8>)>, String> {
         self.require_plan().map_err(|e| couldnt_write(shown, &e))?;
-        let ext = self.usb_format().ok_or_else(|| {
+        let ext = self.usb_format().or(self.sends_bernina().then_some("exp")).ok_or_else(|| {
             said!(
                 shown,
                 tr("This machine's file isn't known: set it in Settings › Machines."),
@@ -1189,6 +1280,14 @@ impl Studio {
                 let stem = self.file_stem();
                 self.wlan.send_to_drive(stem, files, &ctx, shown)
             }
+            Some(Dest::Bernina) => {
+                if let Some(why) = self.wlan_problem_in(None, shown) {
+                    return Err(why);
+                }
+                let files = self.usb_files(shown)?;
+                let name = self.wlan.bernina_name(&self.file_stem());
+                self.wlan.send_to_bernina(self.bernina_label(), name, files, &ctx, shown)
+            }
             Some(Dest::Wifi(h)) => {
                 if let Some(why) = self.wlan_problem_in(s.machine(&h), shown) {
                     return Err(why);
@@ -1203,6 +1302,11 @@ impl Studio {
                 "Pick where to send it first."
             )),
         }
+    }
+
+    /// The BERNINA by name.
+    fn bernina_label(&self) -> String {
+        self.send_profile().map_or_else(|| "BERNINA".into(), |p| p.name.clone())
     }
 
     /// The status bar's machine, for a machine on Wi-Fi: as the Skitch's
@@ -1222,7 +1326,9 @@ impl Studio {
             .is_some()) || (self.usb_format().is_some() && !s.drives.is_empty() && self.wlan.open);
         let none = wifi && s.searched && s.searching.is_none() && s.none_live();
         let failed = s.failed() && s.connect_batch.as_ref().is_none_or(|b| self.connect_source_matches(b));
-        let unconfirmed = failed && s.connect_batch.as_ref().is_some_and(|b| b.checking());
+        let unconfirmed = failed
+            && (s.connect_batch.as_ref().is_some_and(|b| b.checking())
+                || s.bernina_error.as_ref().is_some_and(bernina::Error::unconfirmed));
         enum Mark {
             Still,
             Trace,
@@ -1343,6 +1449,11 @@ impl Studio {
             self.update_connect(ctx, false);
         }
         self.watch_send_devices(ctx);
+        // (Its name was taken on the machine: another to go by.)
+        let offered = self.wlan.shared.lock().unwrap().offer_name.take();
+        if let Some(name) = offered {
+            self.wlan.renamed = Some((self.sent_stem(), name));
+        }
         let mut s = self.wlan.snapshot();
         let from_files = self.browse_send_open();
         if let Some(batch) = &s.connect_batch && !self.connect_source_matches(batch) {
@@ -1514,8 +1625,8 @@ impl Studio {
             let heading = egui::TextStyle::Heading.resolve(&ctx.global_style());
             let cell = ctx.fonts_mut(|f| f.row_height(&heading));
             // (With nowhere to send, Refresh is on the No machine found
-            // row instead.)
-            let none = self.shows_no_machine(&s);
+            // row instead. A BERNINA isn't looked for.)
+            let none = self.shows_no_machine(&s) || self.sends_bernina();
             let n = f32::from(u8::from(wifi) + u8::from(!none));
             let gap = space::XS;
             let close_width = if closable { cell + gap } else { 0. };
@@ -2041,6 +2152,7 @@ impl Studio {
     /// and Refresh: nothing to send to, or not found yet.
     fn shows_no_machine(&self, s: &Snap) -> bool {
         !self.has_connect_stick()
+            && !self.sends_bernina()
             && (!self.sends_wifi() || s.none_live())
             && (self.usb_format().is_none() || s.drives.is_empty())
     }
@@ -2056,10 +2168,11 @@ impl Studio {
         // what's there, and stays while Refresh looks again.)
         let missed = wifi && s.searched;
         let usb = self.usb_format().is_some();
+        let cable = self.sends_bernina();
         // A paired stick replaces the empty discovery row. Still list any
         // actual Wi-Fi machines and cable drives alongside it.
         let has_stick = self.has_connect_stick();
-        if has_stick && !(wifi && !s.found.is_empty() || usb && !s.drives.is_empty()) {
+        if has_stick && !(wifi && !s.found.is_empty() || usb && !s.drives.is_empty() || cable) {
             return;
         }
         let dest = self.wlan_dest(s);
@@ -2300,6 +2413,37 @@ impl Studio {
                     }
                 }
             }
+            if cable {
+                let (mut state, mut tip) = send_state(self, &Dest::Bernina, None);
+                let stem = self.sent_stem();
+                let as_name = self.wlan.bernina_name(&stem);
+                let details = if self.queued_several() {
+                    state = SendState::Off;
+                    tip = tr("This machine takes one design at a time.").into();
+                    tip.clone()
+                } else if as_name != stem {
+                    tr!("USB cable · its name there: {name}", name = as_name)
+                } else {
+                    tr("USB cable").into()
+                };
+                divide(ui);
+                let key = "bernina";
+                let row = dest_row(
+                    ui,
+                    key,
+                    Icon::Machine,
+                    &self.bernina_label(),
+                    &details,
+                    tr("On the machine, open the screen that shows the folders with designs, and quit ARTlink. Then Send."),
+                    Row::Unasked(state, tip),
+                    across.max,
+                );
+                match row {
+                    Click::Send => send_to = Some(Dest::Bernina),
+                    Click::Stop => s.stop.request(),
+                    _ => {}
+                }
+            }
                 },
             );
           });
@@ -2314,7 +2458,7 @@ impl Studio {
                 self.wlan.drive = None;
             }
             Some(Dest::Drive(d)) => self.wlan.drive = Some(d.clone()),
-            Some(Dest::Stick(_)) | None => {}
+            Some(Dest::Stick(_) | Dest::Bernina) | None => {}
         }
         if let Some(h) = connect {
             self.wlan.look_up(h, &ctx);
@@ -2534,9 +2678,10 @@ impl Studio {
                     }
                     let drive = match &sent.to {
                         Dest::Drive(d) => Some(d.clone()),
-                        Dest::Wifi(_) => None,
+                        Dest::Wifi(_) | Dest::Bernina => None,
                         Dest::Stick(_) => return,
                     };
+                    let cable = sent.to == Dest::Bernina;
                     if complete && drive.is_none() && self.wlan.queue.is_some()
                         && !self.prefs.fold_open(FOLD_INSTRUCTIONS, false)
                     {
@@ -2563,7 +2708,7 @@ impl Studio {
                         );
                         title.on_hover_text(if self.wlan.queue.as_ref().is_some_and(|q| q.files.len() > 1) {
                             detail
-                        } else if drive.is_some() {
+                        } else if drive.is_some() || cable {
                             tr!("On the machine (by its USB cable) as {file}", file = file)
                         } else {
                             tr!(
@@ -2577,7 +2722,15 @@ impl Studio {
                             self.prefs.set_fold(FOLD_INSTRUCTIONS, !open);
                         }
                         if self.prefs.fold_open(FOLD_INSTRUCTIONS, false) {
-                            if drive.is_some() {
+                            if cable {
+                                numbered(
+                                    ui,
+                                    &[
+                                        tr("The design is open on the machine's screen."),
+                                        tr("Thread the first color, hoop, and sew."),
+                                    ],
+                                );
+                            } else if drive.is_some() {
                                 numbered(
                                     ui,
                                     &[
@@ -2634,6 +2787,21 @@ impl Studio {
                 }
                 Err(e) if matches!(sent.to, Dest::Stick(_)) => {
                     crate::theme::callout(ui, p.error, Icon::Warning, e);
+                }
+                // (Its messages say whether it went: it isn't always known.)
+                Err(e) if sent.to == Dest::Bernina => {
+                    let unknown = s.bernina_error.as_ref().is_some_and(bernina::Error::unconfirmed);
+                    let tint = if unknown { p.warning } else { p.error };
+                    crate::theme::callout(ui, tint, Icon::Warning, e);
+                    if matches!(s.bernina_error, Some(bernina::Error::NameTaken(_)))
+                        && let Some((_, name)) = &mut self.wlan.renamed
+                    {
+                        ui.horizontal(|ui| {
+                            let label = ui.label(tr("Name on the machine"));
+                            ui.add(egui::TextEdit::singleline(name).desired_width(f32::INFINITY))
+                                .labelled_by(label.id);
+                        });
+                    }
                 }
                 Err(e) => {
                     crate::theme::callout(ui, p.error, Icon::Warning, &tr!("Didn't send: {error}", error = e));
@@ -3625,6 +3793,8 @@ enum Row {
     Candidate,
     /// One that answered: its Send, and what that says when pointed at.
     Live(SendState, String),
+    /// One that isn't asked until Send: nothing says it's connected.
+    Unasked(SendState, String),
     Missing { asking: bool, unanswered: bool },
 }
 
@@ -3674,7 +3844,7 @@ fn dest_row(
             let text = ui.painter().layout_no_wrap(tr("Test Connection").into(), font, Color32::WHITE);
             (text.size().x + 20.).clamp(SEND_W, (ui.available_width() * 0.55).max(SEND_W))
         }
-        Row::Live(send, _) => send_width(ui, send),
+        Row::Live(send, _) | Row::Unasked(send, _) => send_width(ui, send),
         Row::Missing { .. } => SEND_W,
     };
     let chosen = matches!(state, Row::Live(..));
@@ -3754,7 +3924,7 @@ fn dest_row(
                 Click::None
             }
         }
-        Row::Live(send, said) => {
+        Row::Live(send, said) | Row::Unasked(send, said) => {
             if !send_button(&mut ui, &send).on_hover_text(said).clicked() {
                 return Click::None;
             }

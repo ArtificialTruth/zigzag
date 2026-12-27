@@ -871,6 +871,118 @@ msgstr "Wi-Fi (Brother Wireless LAN)"
 msgid "USB cable (Brother, Baby Lock)"
 msgstr "Cáp USB (Brother, Baby Lock)"
 
+#: src/machine/profile.rs
+msgid "USB cable (BERNINA, on Windows)"
+msgstr "Cáp USB (BERNINA, trên Windows)"
+
+#: src/machine/bernina.rs
+msgid "Can't reach the machine. Check that it's on and that its USB cable is plugged in, and that BERNINA's Universal Communication Server (installed with ARTlink) is running on this computer."
+msgstr "Không kết nối được với máy. Hãy kiểm tra máy đã bật, cáp USB đã cắm và Universal Communication Server của BERNINA (cài cùng ARTlink) đang chạy trên máy tính này."
+
+#: src/machine/bernina.rs
+msgid "Can't connect to BERNINA's Universal Communication Server on this computer: {error}. Restart the computer and try again."
+msgstr "Không kết nối được với Universal Communication Server của BERNINA trên máy tính này: {error}. Hãy khởi động lại máy tính rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't answer. Another program is probably using it: quit ARTlink and other BERNINA programs, then try again."
+msgstr "Máy không trả lời. Có lẽ một chương trình khác đang dùng máy: thoát ARTlink và các chương trình BERNINA khác, rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine stopped answering, so nothing was sent. Check that it's on and not showing a message, then try again."
+msgstr "Máy ngừng trả lời nên chưa gửi gì. Hãy kiểm tra máy đã bật và không hiện thông báo nào, rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost before the design was sent. Check the USB cable and try again."
+msgstr "Mất kết nối với máy trước khi gửi mẫu. Hãy kiểm tra cáp USB rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost while sending. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "Mất kết nối với máy trong khi gửi. Không rõ mẫu đã đến hay chưa: hãy tìm mẫu trên máy trước khi gửi lại."
+
+#: src/machine/bernina.rs
+msgid "The machine didn't confirm the design in time. It may or may not have arrived: look for it on the machine before sending it again."
+msgstr "Máy không xác nhận mẫu kịp thời. Không rõ mẫu đã đến hay chưa: hãy tìm mẫu trên máy trước khi gửi lại."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer to the design couldn't be read. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "Không đọc được câu trả lời của máy về mẫu. Không rõ mẫu đã đến hay chưa: hãy tìm mẫu trên máy trước khi gửi lại."
+
+#: src/machine/bernina.rs
+msgid "The machine is set to sewing. Switch it to embroidery and try again."
+msgstr "Máy đang ở chế độ may. Hãy chuyển sang thêu rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine isn't ready for embroidery (it reports “{mode}”). Switch it to embroidery and try again."
+msgstr "Máy chưa sẵn sàng để thêu (máy báo “{mode}”). Hãy chuyển sang thêu rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine is busy. Wait until it's done, or stop what it's doing, then try again."
+msgstr "Máy đang bận. Hãy đợi máy xong, hoặc dừng việc máy đang làm, rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "There's already a design called {name} on the machine, and ZigZag doesn't replace it. Send this one under another name."
+msgstr "Trên máy đã có mẫu tên {name}, và ZigZag không thay thế mẫu đó. Hãy gửi mẫu này bằng tên khác."
+
+#: src/machine/bernina.rs
+msgid "The design has {count} stitches, more than the {limit} ZigZag sends to this machine. Split it into smaller designs."
+msgstr "Mẫu có {count} mũi, nhiều hơn mức {limit} mà ZigZag gửi đến máy này. Hãy chia thành các mẫu nhỏ hơn."
+
+#: src/machine/bernina.rs
+msgid "The design has {count} color blocks, more than the {limit} ZigZag sends to this machine. Use fewer, or split the design."
+msgstr "Mẫu có {count} khối màu, nhiều hơn mức {limit} mà ZigZag gửi đến máy này. Hãy dùng ít hơn hoặc chia mẫu ra."
+
+#: src/machine/bernina.rs
+msgid "The design's file is too large to send. Split it into smaller designs."
+msgstr "Tệp của mẫu quá lớn để gửi. Hãy chia thành các mẫu nhỏ hơn."
+
+#: src/machine/bernina.rs src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "There's nothing to sew yet."
+msgstr "Chưa có gì để thêu."
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design without saying why. Turn it off and on, then try again."
+msgstr "Máy từ chối mẫu mà không nói lý do. Tắt máy rồi bật lại, sau đó thử lại."
+
+#: src/machine/bernina.rs
+msgid "BERNINA's Universal Communication Server reported an error. Unplug the USB cable, plug it in again, and try again."
+msgstr "Universal Communication Server của BERNINA báo lỗi. Rút cáp USB, cắm lại rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer couldn't be read, so nothing was sent. This may be a model or firmware ZigZag doesn't know. Export the design to a USB stick instead."
+msgstr "Không đọc được câu trả lời của máy nên chưa gửi gì. Có thể đây là kiểu máy hoặc firmware mà ZigZag chưa biết. Hãy xuất mẫu ra USB."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer was too long to be right, so nothing was sent. Turn the machine off and on, then try again."
+msgstr "Câu trả lời của máy quá dài nên không thể đúng, vì vậy chưa gửi gì. Tắt máy rồi bật lại, sau đó thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer came in several parts, which ZigZag can't read yet, so nothing was sent. Export the design to a USB stick instead."
+msgstr "Câu trả lời của máy đến thành nhiều phần mà ZigZag chưa đọc được, nên chưa gửi gì. Hãy xuất mẫu ra USB."
+
+#: src/machine/bernina.rs src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
+msgid "Stopped"
+msgstr "Đã dừng"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design (code {code}). Turn it off and on, then try again. If that doesn't help, export the design to a USB stick."
+msgstr "Máy từ chối mẫu (mã {code}). Tắt máy rồi bật lại, sau đó thử lại. Nếu vẫn không được, hãy xuất mẫu ra USB."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't read the design (code {code}). Export it to a USB stick instead."
+msgstr "Máy không đọc được mẫu (mã {code}). Hãy xuất mẫu ra USB."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't save the design (code {code}). Its memory may be full: make room on it, then try again."
+msgstr "Máy không lưu được mẫu (mã {code}). Bộ nhớ có thể đã đầy: hãy giải phóng chỗ trống rồi thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't find the folder the design goes in (code {code}). Turn it off and on, then try again."
+msgstr "Máy không tìm thấy thư mục để chứa mẫu (mã {code}). Tắt máy rồi bật lại, sau đó thử lại."
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't take designs on the screen it's showing. Open the screen that shows the folders with designs on the machine and try again."
+msgstr "Máy không nhận mẫu ở màn hình đang hiện. Trên máy, hãy mở màn hình có các thư mục mẫu rồi thử lại."
+
 #: src/machine/protocol.rs
 msgid "Needs homing"
 msgstr "Cần về gốc"
@@ -1050,10 +1162,6 @@ msgstr "Đang chờ thay chỉ"
 #: src/machine/protocol.rs src/studio/rehearse.rs src/studio/sew.rs
 msgid "Paused"
 msgstr "Tạm dừng"
-
-#: src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
-msgid "Stopped"
-msgstr "Đã dừng"
 
 #: src/machine/protocol.rs
 msgid "Moving the hoop clear"
@@ -9651,10 +9759,6 @@ msgid "Simulation"
 msgstr "Mô phỏng"
 
 #: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
-msgid "There's nothing to sew yet."
-msgstr "Chưa có gì để thêu."
-
-#: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
 msgid "Too big for the hoop."
 msgstr "Quá lớn so với khung."
 
@@ -13915,6 +14019,10 @@ msgstr "Chỉ truy cập được trên mạng này"
 msgid "Not found"
 msgstr "Không tìm thấy"
 
+#: src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "This machine takes one design at a time."
+msgstr "Máy này chỉ nhận mỗi lần một mẫu."
+
 #: src/studio/wlan.rs
 msgid "Ejecting…"
 msgstr "Đang tháo…"
@@ -14076,6 +14184,18 @@ msgid "Every address on this computer's network was asked whether it's a machine
 msgstr "Đã hỏi mọi địa chỉ trên mạng của máy tính này xem có phải máy nhận mẫu không. Mạng vừa tìm xong sẽ trả lời ngay."
 
 #: src/studio/wlan.rs
+msgid "USB cable · its name there: {name}"
+msgstr "Cáp USB · tên trên máy: {name}"
+
+#: src/studio/wlan.rs
+msgid "USB cable"
+msgstr "Cáp USB"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the screen that shows the folders with designs, and quit ARTlink. Then Send."
+msgstr "Trên máy, mở màn hình có các thư mục mẫu và thoát ARTlink. Sau đó bấm Gửi."
+
+#: src/studio/wlan.rs
 msgid "e.g. 192.168.1.50"
 msgstr "vd. 192.168.1.50"
 
@@ -14133,12 +14253,16 @@ msgid "In its Wi-Fi pocket as {file}, sent as {sent}"
 msgstr "Trong Wi-Fi pocket với tên {file}, gửi đi với tên {sent}"
 
 #: src/studio/wlan.rs
-msgid "On the machine, open the designs from the computer and pick it."
-msgstr "Trên máy, mở các mẫu từ máy tính rồi chọn mẫu này."
+msgid "The design is open on the machine's screen."
+msgstr "Mẫu đang mở trên màn hình của máy."
 
 #: src/studio/wlan.rs
 msgid "Thread the first color, hoop, and sew."
 msgstr "Xỏ màu đầu tiên, lên khung, rồi thêu."
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the designs from the computer and pick it."
+msgstr "Trên máy, mở các mẫu từ máy tính rồi chọn mẫu này."
 
 #: src/studio/wlan.rs
 msgid "Eject before unplugging the cable."
@@ -14167,6 +14291,10 @@ msgstr "Tháo"
 #: src/studio/wlan.rs
 msgid "Couldn't eject it: {error}"
 msgstr "Không tháo được: {error}"
+
+#: src/studio/wlan.rs
+msgid "Name on the machine"
+msgstr "Tên trên máy"
 
 #: src/studio/wlan.rs
 msgid "Didn't send: {error}"
@@ -14232,10 +14360,6 @@ msgstr "Vẫn đang tìm…"
 #: src/studio/wlan.rs
 msgid "USB cable · {size} free"
 msgstr "Cáp USB · còn trống {size}"
-
-#: src/studio/wlan.rs
-msgid "USB cable"
-msgstr "Cáp USB"
 
 #: src/studio/wlan.rs
 msgid "Test Connection"

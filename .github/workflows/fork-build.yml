@@ -1,7 +1,7 @@
 name: Fork Windows build
 on:
   push:
-    branches: [mcp-chunked-replies, danish]
+    branches: [mcp-chunked-replies, danish, bernina-usb]
 permissions:
   contents: read
 jobs:
@@ -13,10 +13,18 @@ jobs:
       - run: cargo build --locked --release --features gui,ble --bin zigzag-studio
         env:
           RUSTFLAGS: -C target-feature=+crt-static
+      - run: cargo build --locked --release --bin zigzag
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
       - uses: actions/upload-artifact@v4
         with:
           name: zigzag-studio-windows
           path: target/release/zigzag-studio.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zigzag-cli-windows
+          path: target/release/zigzag.exe
           if-no-files-found: error
   translations:
     runs-on: windows-latest

@@ -1,4 +1,5 @@
 pub mod accessory;
+pub mod bernina;
 pub mod capture;
 pub mod mypatterns;
 pub mod profile;

@@ -28,6 +28,9 @@ zigzag wlan find --wait 600              # keep looking up to 10 minutes: one ju
 zigzag wlan send logo.svg --to 192.168.1.50   # as PES (or send a .pes/.dst as it is)
 zigzag usb list                          # Brother / Baby Lock machines plugged in by USB cable
 zigzag usb send logo.svg --eject         # in its machine's format, to the one machine plugged in
+zigzag bernina status                    # is the BERNINA B 590 on its USB cable ready? (Windows)
+zigzag bernina send logo.svg --name logo2     # to its screen, as EXP with its thread colors
+zigzag bernina send logo.svg --dry-run   # say what would be sent, without connecting
 ```
 
 ## Illustrator workflow

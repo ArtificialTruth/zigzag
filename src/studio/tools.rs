@@ -631,7 +631,7 @@ pub fn tool_specs() -> Value {
         }),
         json!({
             "name": "list_machines",
-            "description": "The machines a document can be set up for (set_document's machine): ZigZag's and the user's own. Each has its hoops (width by height in mm), the hoop a new design starts in, the file format it reads if known, the shortest stitch and locks it asks for if any, its link if ZigZag sends designs straight to it (skitch: Bluetooth, brother-wlan: Wi-Fi and cable, brother-wifi: Wi-Fi, both with send_to_machine; the rest take an exported file), whether it has been sewn on from ZigZag, whether it's one of the user's machines (yours: added from ZigZag's or made_by_you), and whether the user made or changed it. Also the document's machine and the one new documents start with.",
+            "description": "The machines a document can be set up for (set_document's machine): ZigZag's and the user's own. Each has its hoops (width by height in mm), the hoop a new design starts in, the file format it reads if known, the shortest stitch and locks it asks for if any, its link if ZigZag sends designs straight to it (skitch: Bluetooth, brother-wlan: Wi-Fi and cable, brother-wifi: Wi-Fi, bernina-usb: a BERNINA's cable, on Windows, all with send_to_machine; the rest take an exported file), whether it has been sewn on from ZigZag, whether it's one of the user's machines (yours: added from ZigZag's or made_by_you), and whether the user made or changed it. Also the document's machine and the one new documents start with.",
             "inputSchema": { "type": "object", "properties": {} },
             "annotations": { "readOnlyHint": true }
         }),
@@ -1238,16 +1238,17 @@ pub fn tool_specs() -> Value {
     }));
     tools.push(json!({
         "name": "send_to_machine",
-        "description": "Send the design straight to the document's machine, however ZigZag reaches it: a Brother Skitch over Bluetooth (as send_to_skitch); a Brother or Baby Lock machine with Wireless LAN over the network (link brother-wlan or brother-wifi in list_machines), which gets the file in its Wi-Fi pocket; or a Brother or Baby Lock machine plugged into the computer by its USB cable (link brother-usb, and brother-wlan machines too), where it shows up as a drive and gets the file in its format. (A USB stick isn't sent to: use export.) The studio's Send to Machine window finds the machines and drives; pass `host` or `drive` to pick one (machine_status lists them), else the one chosen or the only one there. Check the design and get the person's go-ahead first.",
+        "description": "Send the design straight to the document's machine, however ZigZag reaches it: a Brother Skitch over Bluetooth (as send_to_skitch); a Brother or Baby Lock machine with Wireless LAN over the network (link brother-wlan or brother-wifi in list_machines), which gets the file in its Wi-Fi pocket; a Brother or Baby Lock machine plugged into the computer by its USB cable (link brother-usb, and brother-wlan machines too), where it shows up as a drive and gets the file in its format; or a BERNINA on its USB cable, on Windows (link bernina-usb), which opens the design on its screen: the person first opens the screen that shows the folders with designs there and quits ARTlink. (A USB stick isn't sent to: use export.) The studio's Send to Machine window finds the machines and drives; pass `host` or `drive` to pick one (machine_status lists them), else the one chosen or the only one there. Check the design and get the person's go-ahead first.",
         "inputSchema": { "type": "object", "properties": {
             "host": { "type": "string", "description": "A machine on the network: its address, as machine_status lists it." },
-            "drive": { "type": "string", "description": "A machine on its USB cable: its drive's name or path, as machine_status lists it." }
+            "drive": { "type": "string", "description": "A machine on its USB cable: its drive's name or path, as machine_status lists it." },
+            "name": { "type": "string", "description": "A BERNINA (link bernina-usb): what to call the design there, when its own name is taken. It never replaces one. ASCII letters, digits, - and _, at most 24." }
         } },
         "annotations": { "destructiveHint": false, "openWorldHint": true }
     }));
     tools.push(json!({
         "name": "machine_status",
-        "description": "How the document's machine is doing. For a Skitch: connected or not, what it's doing, any error and what to do about it, which thread is on and which comes next, and how far through the design it is. For a machine sent to over Wi-Fi or by USB: the machines found on the network (address, name, sewing field, free memory), the machines plugged in by USB cable (as drives), the one chosen, and how the last send went.",
+        "description": "How the document's machine is doing. For a Skitch: connected or not, what it's doing, any error and what to do about it, which thread is on and which comes next, and how far through the design it is. For a machine sent to over Wi-Fi or by USB: the machines found on the network (address, name, sewing field, free memory), the machines plugged in by USB cable (as drives), the one chosen, and how the last send went. A BERNINA (link bernina-usb) isn't asked until something is sent, so last_send is what there is to say of it.",
         "inputSchema": { "type": "object", "properties": {} },
         "annotations": { "readOnlyHint": true }
     }));
@@ -1642,6 +1643,13 @@ impl Studio {
         if usb {
             self.wlan.list_drives_now();
         }
+        if let Some(n) = args.get("name").and_then(Value::as_str) {
+            if !self.sends_bernina() {
+                return Err("`name` is for a BERNINA on its USB cable: other machines name the design themselves or by its document.".into());
+            }
+            let stem = self.file_stem();
+            self.wlan.bernina_rename(stem, n);
+        }
         let s = self.wlan.snapshot();
         if let Some(h) = args.get("host").and_then(Value::as_str) {
             if !wifi || s.machine(h).is_none() {
@@ -1697,6 +1705,7 @@ impl Studio {
         self.wlan_send_design()?;
         Ok(ToolResult::text(match self.wlan_dest(&self.wlan.snapshot()) {
             Some(crate::wlan::Dest::Drive(_)) => "Writing it to the machine over its USB cable. Call machine_status to see when it's done; the person then opens the design on the machine, and ejects it (Eject in the window) before unplugging the cable.",
+            Some(crate::wlan::Dest::Bernina) => "Sending it over the machine's USB cable. Call machine_status to see how it went: once it's sent, the design is open on the machine's screen. If it isn't known whether it arrived, ask the person to look there before sending it again.",
             _ => "Sending over Wi-Fi. Call machine_status to see when it's there; the person then picks it on the machine's embroidery screen and sews from the machine.",
         }))
     }
@@ -1736,11 +1745,16 @@ impl Studio {
             .collect();
         let last = s.sent.as_ref().map(|x| match &x.result {
             Ok(stored) => json!({ "to": x.label, "file": x.name, "ok": true, "stored_as": stored }),
-            Err(e) => json!({ "to": x.label, "file": x.name, "ok": false, "error": e }),
+            // (In English, whatever language the window says it in.)
+            Err(e) => {
+                let error = s.bernina_error.as_ref().map_or_else(|| e.clone(), ToString::to_string);
+                json!({ "to": x.label, "file": x.name, "ok": false, "error": error })
+            }
         });
         json!({
             "wifi": self.sends_wifi(),
             "usb_format": self.usb_format(),
+            "bernina_usb": self.sends_bernina(),
             "simulated": self.wlan.simulated(),
             "searching": s.searching.is_some(),
             "machines": machines,

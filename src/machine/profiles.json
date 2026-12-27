@@ -512,12 +512,24 @@
     {
       "id": "bernina-5-series",
       "brand": "BERNINA",
-      "name": "BERNINA 5 Series (B 500 E, B 535, B 540, B 570 QE, B 580, B 590)",
+      "name": "BERNINA 5 Series (B 500 E, B 535, B 540, B 570 QE, B 580)",
       "hoops": ["145x255", "100x130", "165x265", "150x400", "50x72"],
       "default_hoop": "145x255",
       "spm": 1000,
       "format": "exp",
       "source": "Largest field 150 × 400 (Mega). BERNINA's accessory catalogue (Medium 100 × 130, Large Oval 145 × 255, Midi 165 × 265, Mega 150 × 400, Maxi 210 × 400, Jumbo 260 × 400) and its manuals and brochures; reads EXP, with its thread colors in an .inf beside it (written too). Long side front to back. Untested from ZigZag. B 540 and B 580 (Liberty Edition) from their 5 Series brochures; Small 50 × 72 from BERNINA's 2024/25 catalogue.",
+      "tested": false
+    },
+    {
+      "id": "bernina-b590",
+      "brand": "BERNINA",
+      "name": "BERNINA B 590",
+      "hoops": ["145x255", "100x130", "165x265", "150x400", "50x72"],
+      "default_hoop": "145x255",
+      "spm": 1000,
+      "format": "exp",
+      "link": "bernina-usb",
+      "source": "The 5 Series' values (see BERNINA 5 Series): hoops from BERNINA's accessory catalogue, manuals and brochures; reads EXP, with its thread colors in an .inf beside it. Long side front to back. Takes a design over its USB cable through BERNINA's Universal Communication Server on Windows: one was sent and opened on a real B 590. Not sewn from ZigZag yet.",
       "tested": false
     },
     {

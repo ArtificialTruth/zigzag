@@ -3,6 +3,10 @@
 ## 0.1.29 — unreleased
 
 - ZigZag is in Danish (Dansk).
+- On Windows, send a design straight to a **BERNINA B 590** on its USB cable:
+  choose it as your machine and click **Send**. It needs BERNINA's Universal
+  Communication Server, installed with ARTlink, and ARTlink closed. Only the
+  B 590 has been tried. On the command line: `zigzag bernina send`.
 - The **Curvature** tool previews the curve a click will leave: it runs
   through the snapped point under the pointer, marks that pending point
   (round for smooth, square for a corner), and shows the real curvature

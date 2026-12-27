@@ -871,6 +871,118 @@ msgstr "Wi-Fi (Brother Wireless LAN)"
 msgid "USB cable (Brother, Baby Lock)"
 msgstr "USB 케이블 (Brother, Baby Lock)"
 
+#: src/machine/profile.rs
+msgid "USB cable (BERNINA, on Windows)"
+msgstr "USB 케이블 (BERNINA, Windows 전용)"
+
+#: src/machine/bernina.rs
+msgid "Can't reach the machine. Check that it's on and that its USB cable is plugged in, and that BERNINA's Universal Communication Server (installed with ARTlink) is running on this computer."
+msgstr "자수기에 연결할 수 없습니다. 자수기가 켜져 있는지, USB 케이블이 꽂혀 있는지, BERNINA의 Universal Communication Server(ARTlink와 함께 설치됨)가 이 컴퓨터에서 실행 중인지 확인하십시오."
+
+#: src/machine/bernina.rs
+msgid "Can't connect to BERNINA's Universal Communication Server on this computer: {error}. Restart the computer and try again."
+msgstr "이 컴퓨터의 BERNINA Universal Communication Server에 연결할 수 없습니다: {error}. 컴퓨터를 다시 시작한 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't answer. Another program is probably using it: quit ARTlink and other BERNINA programs, then try again."
+msgstr "자수기가 응답하지 않습니다. 다른 프로그램이 사용 중일 수 있습니다: ARTlink와 다른 BERNINA 프로그램을 종료한 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine stopped answering, so nothing was sent. Check that it's on and not showing a message, then try again."
+msgstr "자수기의 응답이 멈춰 아무것도 보내지 않았습니다. 켜져 있고 메시지가 표시되어 있지 않은지 확인한 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost before the design was sent. Check the USB cable and try again."
+msgstr "디자인을 보내기 전에 자수기와의 연결이 끊어졌습니다. USB 케이블을 확인한 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost while sending. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "보내는 동안 자수기와의 연결이 끊어졌습니다. 디자인이 도착했는지 알 수 없습니다: 다시 보내기 전에 자수기에서 확인하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine didn't confirm the design in time. It may or may not have arrived: look for it on the machine before sending it again."
+msgstr "자수기가 제시간에 디자인을 확인하지 않았습니다. 도착했는지 알 수 없습니다: 다시 보내기 전에 자수기에서 확인하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer to the design couldn't be read. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "디자인에 대한 자수기의 응답을 읽을 수 없습니다. 디자인이 도착했는지 알 수 없습니다: 다시 보내기 전에 자수기에서 확인하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine is set to sewing. Switch it to embroidery and try again."
+msgstr "자수기가 재봉으로 설정되어 있습니다. 자수로 전환한 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine isn't ready for embroidery (it reports “{mode}”). Switch it to embroidery and try again."
+msgstr "자수기가 자수할 준비가 되지 않았습니다(“{mode}” 상태). 자수로 전환한 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine is busy. Wait until it's done, or stop what it's doing, then try again."
+msgstr "자수기가 사용 중입니다. 끝날 때까지 기다리거나 작업을 멈춘 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "There's already a design called {name} on the machine, and ZigZag doesn't replace it. Send this one under another name."
+msgstr "자수기에 이름이 {name}인 디자인이 이미 있으며 ZigZag는 이를 덮어쓰지 않습니다. 다른 이름으로 보내십시오."
+
+#: src/machine/bernina.rs
+msgid "The design has {count} stitches, more than the {limit} ZigZag sends to this machine. Split it into smaller designs."
+msgstr "디자인이 {count}땀으로, ZigZag가 이 자수기에 보내는 한도인 {limit}땀을 넘습니다. 더 작은 디자인으로 나누십시오."
+
+#: src/machine/bernina.rs
+msgid "The design has {count} color blocks, more than the {limit} ZigZag sends to this machine. Use fewer, or split the design."
+msgstr "디자인의 색 블록이 {count}개로, ZigZag가 이 자수기에 보내는 한도인 {limit}개를 넘습니다. 줄이거나 디자인을 나누십시오."
+
+#: src/machine/bernina.rs
+msgid "The design's file is too large to send. Split it into smaller designs."
+msgstr "디자인 파일이 너무 커서 보낼 수 없습니다. 더 작은 디자인으로 나누십시오."
+
+#: src/machine/bernina.rs src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "There's nothing to sew yet."
+msgstr "아직 수놓을 것이 없습니다."
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design without saying why. Turn it off and on, then try again."
+msgstr "자수기가 이유 없이 디자인을 거부했습니다. 껐다가 다시 켠 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "BERNINA's Universal Communication Server reported an error. Unplug the USB cable, plug it in again, and try again."
+msgstr "BERNINA의 Universal Communication Server가 오류를 보고했습니다. USB 케이블을 뽑았다가 다시 꽂은 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer couldn't be read, so nothing was sent. This may be a model or firmware ZigZag doesn't know. Export the design to a USB stick instead."
+msgstr "자수기의 응답을 읽을 수 없어 아무것도 보내지 않았습니다. ZigZag가 모르는 모델이나 펌웨어일 수 있습니다. 대신 디자인을 USB 메모리로 내보내십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer was too long to be right, so nothing was sent. Turn the machine off and on, then try again."
+msgstr "자수기의 응답이 올바르다고 보기에는 너무 길어 아무것도 보내지 않았습니다. 자수기를 껐다가 다시 켠 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine's answer came in several parts, which ZigZag can't read yet, so nothing was sent. Export the design to a USB stick instead."
+msgstr "자수기의 응답이 여러 부분으로 나뉘어 왔는데 ZigZag가 아직 읽을 수 없어 아무것도 보내지 않았습니다. 대신 디자인을 USB 메모리로 내보내십시오."
+
+#: src/machine/bernina.rs src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
+msgid "Stopped"
+msgstr "정지됨"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design (code {code}). Turn it off and on, then try again. If that doesn't help, export the design to a USB stick."
+msgstr "자수기가 디자인을 거부했습니다(코드 {code}). 껐다가 다시 켠 후 다시 시도하십시오. 그래도 안 되면 디자인을 USB 메모리로 내보내십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't read the design (code {code}). Export it to a USB stick instead."
+msgstr "자수기가 디자인을 읽지 못했습니다(코드 {code}). 대신 USB 메모리로 내보내십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't save the design (code {code}). Its memory may be full: make room on it, then try again."
+msgstr "자수기가 디자인을 저장하지 못했습니다(코드 {code}). 메모리가 가득 찼을 수 있습니다: 공간을 확보한 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't find the folder the design goes in (code {code}). Turn it off and on, then try again."
+msgstr "자수기가 디자인을 넣을 폴더를 찾지 못했습니다(코드 {code}). 껐다가 다시 켠 후 다시 시도하십시오."
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't take designs on the screen it's showing. Open the screen that shows the folders with designs on the machine and try again."
+msgstr "자수기가 지금 표시 중인 화면에서는 디자인을 받지 않습니다. 자수기에서 디자인 폴더가 보이는 화면을 연 후 다시 시도하십시오."
+
 #: src/machine/protocol.rs
 msgid "Needs homing"
 msgstr "원점 복귀 필요"
@@ -1050,10 +1162,6 @@ msgstr "실 교체 대기 중"
 #: src/machine/protocol.rs src/studio/rehearse.rs src/studio/sew.rs
 msgid "Paused"
 msgstr "일시 정지됨"
-
-#: src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
-msgid "Stopped"
-msgstr "정지됨"
 
 #: src/machine/protocol.rs
 msgid "Moving the hoop clear"
@@ -9651,10 +9759,6 @@ msgid "Simulation"
 msgstr "시뮬레이션"
 
 #: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
-msgid "There's nothing to sew yet."
-msgstr "아직 수놓을 것이 없습니다."
-
-#: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
 msgid "Too big for the hoop."
 msgstr "자수틀에 비해 너무 큽니다."
 
@@ -13915,6 +14019,10 @@ msgstr "이 네트워크에서만 연결됩니다"
 msgid "Not found"
 msgstr "찾을 수 없음"
 
+#: src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "This machine takes one design at a time."
+msgstr "이 자수기는 한 번에 디자인 하나만 받습니다."
+
 #: src/studio/wlan.rs
 msgid "Ejecting…"
 msgstr "추출 중…"
@@ -14076,6 +14184,18 @@ msgid "Every address on this computer's network was asked whether it's a machine
 msgstr "이 컴퓨터의 네트워크에 있는 모든 주소에 디자인을 받는 기기인지 물었습니다. 방금 검색한 네트워크는 바로 응답합니다."
 
 #: src/studio/wlan.rs
+msgid "USB cable · its name there: {name}"
+msgstr "USB 케이블 · 자수기에서의 이름: {name}"
+
+#: src/studio/wlan.rs
+msgid "USB cable"
+msgstr "USB 케이블"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the screen that shows the folders with designs, and quit ARTlink. Then Send."
+msgstr "자수기에서 디자인 폴더가 보이는 화면을 열고 ARTlink를 종료하십시오. 그런 다음 보내기를 누르십시오."
+
+#: src/studio/wlan.rs
 msgid "e.g. 192.168.1.50"
 msgstr "예: 192.168.1.50"
 
@@ -14133,12 +14253,16 @@ msgid "In its Wi-Fi pocket as {file}, sent as {sent}"
 msgstr "Wi-Fi 포켓에 있음: {file}, 보낸 형식 {sent}"
 
 #: src/studio/wlan.rs
-msgid "On the machine, open the designs from the computer and pick it."
-msgstr "자수기에서 컴퓨터의 디자인을 열고 선택하십시오."
+msgid "The design is open on the machine's screen."
+msgstr "디자인이 자수기 화면에 열려 있습니다."
 
 #: src/studio/wlan.rs
 msgid "Thread the first color, hoop, and sew."
 msgstr "첫 번째 색 실을 끼우고, 자수틀을 끼운 다음 수놓으십시오."
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the designs from the computer and pick it."
+msgstr "자수기에서 컴퓨터의 디자인을 열고 선택하십시오."
 
 #: src/studio/wlan.rs
 msgid "Eject before unplugging the cable."
@@ -14167,6 +14291,10 @@ msgstr "추출"
 #: src/studio/wlan.rs
 msgid "Couldn't eject it: {error}"
 msgstr "추출할 수 없습니다: {error}"
+
+#: src/studio/wlan.rs
+msgid "Name on the machine"
+msgstr "자수기에서의 이름"
 
 #: src/studio/wlan.rs
 msgid "Didn't send: {error}"
@@ -14232,10 +14360,6 @@ msgstr "계속 찾는 중…"
 #: src/studio/wlan.rs
 msgid "USB cable · {size} free"
 msgstr "USB 케이블 · {size} 사용 가능"
-
-#: src/studio/wlan.rs
-msgid "USB cable"
-msgstr "USB 케이블"
 
 #: src/studio/wlan.rs
 msgid "Test Connection"

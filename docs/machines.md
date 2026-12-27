@@ -13,12 +13,14 @@ Machines says how:
 - **USB cable (Brother, Baby Lock):** a Brother or Baby Lock machine plugged
   into the computer by its USB cable, where it shows up as a drive (the
   PE545/SE600 class, NQ1700E, PR machines).
+- **USB cable (BERNINA, on Windows):** a BERNINA B 590, through BERNINA's
+  own Windows service ([how to set it up](bernina.md)).
 
 Give a machine of your own one of these links to send to it the same way.
 Other makers' machines connect by USB only through their own programs, so
 they take a file: Export it to a USB stick.
 
-Both go through the **Send to Machine** window: the design with its
+All but the Skitch go through the **Send to Machine** window: the design with its
 picture, where to send it (the machines found on the network and those
 plugged in by USB, each with its icon: green and "Connected" when
 picked, the outline traced in green while connecting, yellow when there's
@@ -83,6 +85,41 @@ keep it. **Eject** before unplugging the cable. On the command line:
 
 A BERNINA design on a USB stick is an `.exp` with an `.inf` beside it
 holding its thread colors: ZigZag's Export writes both.
+
+## BERNINA B 590 over USB
+
+On Windows, ZigZag sends a design straight to a BERNINA B 590 on its USB
+cable, with its thread colors, and the machine opens it on its screen.
+**Only the B 590 has been tried.** It needs BERNINA's **Universal
+Communication Server**, a Windows service installed with ARTlink, and
+ARTlink itself closed. [Sending to a BERNINA](bernina.md) has the setup,
+the steps, the limits and what to do when it doesn't work.
+
+ZigZag asks whether the machine is ready and whether it has a design by
+that name, and only then sends, once. It never replaces a design. When the
+machine refuses, its code is one of these:
+
+| Code | Meaning | Code | Meaning |
+|---|---|---|---|
+| 1 | command syntax | 14 | file exists |
+| 2 | XML format | 15 | file rename |
+| 3 | undefined | 16 | file not found |
+| 4 | unknown | 17 | path not found |
+| 5 | data id tag | 18 | icon not available |
+| 6 | data read | 19 | file system access |
+| 7 | object not found | 20 | device load |
+| 8 | object write | 21 | device has no name |
+| 9 | object data syntax | 22 | folder exists |
+| 10 | object type | 23 | folder not found |
+| 11 | file delete | 24 | folder not empty |
+| 12 | file create | 25 | not allowed (the wrong screen) |
+| 13 | file write | | |
+
+The messages were worked out for interoperability and are described at the
+top of `src/machine/bernina.rs`. Tried on a real B 590: a small design,
+refused on the wrong screen, then accepted and opened. Not tried yet:
+sending from the finished app, designs over 20,000 bytes, and sewing one
+sent this way.
 
 ## Wi-Fi (Brother and Baby Lock Wireless LAN)
 

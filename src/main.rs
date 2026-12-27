@@ -161,6 +161,12 @@ enum Cmd {
         #[command(subcommand)]
         cmd: UsbCmd,
     },
+    /// Send to a BERNINA B 590 on its USB cable, through BERNINA's Universal
+    /// Communication Server (Windows; installed with ARTlink).
+    Bernina {
+        #[command(subcommand)]
+        cmd: BerninaCmd,
+    },
     /// Talk to a Brother Skitch (PP1) over Bluetooth.
     Skitch {
         #[command(subcommand)]
@@ -318,6 +324,26 @@ enum UsbCmd {
         /// Eject the drive afterwards.
         #[arg(long)]
         eject: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum BerninaCmd {
+    /// Ask the machine whether it's ready for a design. Sends nothing.
+    Status,
+    /// Send a design, which the machine opens on its screen: an SVG, a
+    /// machine file or an image, sewn as EXP with its thread colors, or an
+    /// .exp as it is (with the .inf beside it). On the machine, first open
+    /// the screen that shows the folders with designs, and quit ARTlink.
+    Send {
+        input: PathBuf,
+        /// Its name on the machine. Default: the file's. Letters without
+        /// accents, digits, - and _, at most 24; others are changed.
+        #[arg(long)]
+        name: Option<String>,
+        /// Make the message and say what's in it, without connecting.
+        #[arg(long)]
+        dry_run: bool,
     },
 }
 
@@ -551,6 +577,7 @@ pub fn run() -> Result<()> {
         Cmd::Skitch { cmd, name, scan } => skitch(cmd, name, scan)?,
         Cmd::Wlan { cmd } => wlan(cmd)?,
         Cmd::Usb { cmd } => usb(cmd)?,
+        Cmd::Bernina { cmd } => bernina(cmd)?,
         Cmd::Capture { file, all, raw } => {
             use zigzag::machine::capture;
             let bytes = std::fs::read(&file)?;
@@ -982,6 +1009,84 @@ fn usb(cmd: UsbCmd) -> Result<()> {
                 usb::System.eject(&drive.path)?;
                 println!("ejected {}: you can unplug it", drive.name);
             }
+        }
+    }
+    Ok(())
+}
+
+/// A failed send to a BERNINA, with the machine's own word for its code
+/// and, elsewhere than on Windows, why it can't work there.
+fn bernina_error(e: zigzag::machine::bernina::Error) -> anyhow::Error {
+    use zigzag::machine::bernina::{Error, code_name};
+    match &e {
+        Error::Refused(Some(code)) if let Some(name) = code_name(*code) => {
+            anyhow::anyhow!("{e}\nThe machine's code {code} means: {name}.")
+        }
+        Error::NoService if !cfg!(windows) => {
+            anyhow::anyhow!("{e}\nBERNINA's server runs on Windows only.")
+        }
+        _ => e.into(),
+    }
+}
+
+fn bernina(cmd: BerninaCmd) -> Result<()> {
+    use zigzag::machine::bernina::{Client, Package, next_name, Error};
+    let client = Client::default();
+    match cmd {
+        BerninaCmd::Status => {
+            let mode = client.mode().map_err(bernina_error)?;
+            println!("mode: {}", mode.name);
+            match mode.problem() {
+                None => println!("ready for a design"),
+                Some(e) => return Err(bernina_error(e)),
+            }
+        }
+        BerninaCmd::Send { input, name, dry_run } => {
+            let is_exp = input.extension().is_some_and(|e| e.eq_ignore_ascii_case("exp"));
+            let files = if is_exp {
+                let bytes = std::fs::read(&input)?;
+                let file = zigzag::formats::read::read_stitch_file(&bytes, "exp")?;
+                if file.incomplete {
+                    bail!("{}: {}", input.display(), zigzag::document::INCOMPLETE_FILE);
+                }
+                let mut v = vec![("exp", bytes)];
+                match ["inf", "INF"].map(|e| input.with_extension(e)).iter().find(|p| p.is_file()) {
+                    Some(p) => v.push(("inf", std::fs::read(p)?)),
+                    None => eprintln!("note: no .inf beside it, so the machine won't know its thread colors"),
+                }
+                v
+            } else {
+                let doc = open_design(&input)?;
+                let d = doc.plan();
+                let mut v = vec![(
+                    "exp",
+                    zigzag::formats::write_format_with(&d, "exp", &doc.settings.export_options())?,
+                )];
+                v.extend(zigzag::formats::companions(&d, "exp"));
+                v
+            };
+            let asked = match name {
+                Some(n) => n.strip_suffix(".exp").unwrap_or(&n).to_string(),
+                None => input.file_stem().unwrap_or_default().to_string_lossy().into_owned(),
+            };
+            let design = Package::from_files(&asked, files).map_err(bernina_error)?;
+            if design.name() != asked {
+                eprintln!("note: it's called {} on the machine, where names are plain letters, digits, - and _, at most 24", design.name());
+            }
+            let size = design.store_message().len();
+            if dry_run {
+                println!("would store {} ({} stitches, {} color blocks)", design.path(), design.stitches(), design.colors());
+                println!("message: {size} bytes to 127.0.0.1:{}", zigzag::machine::bernina::PORT);
+                return Ok(());
+            }
+            eprintln!("sending {} ({})…", design.path(), zigzag::machine::wlan::bytes(size as u64));
+            client
+                .send(&design, &Default::default(), || {})
+                .map_err(|e| match e {
+                    Error::NameTaken(n) => anyhow::anyhow!("{}\nFor example: --name {}", Error::NameTaken(n.clone()), next_name(&n)),
+                    e => bernina_error(e),
+                })?;
+            println!("sent: it's open on the machine as {}", design.name());
         }
     }
     Ok(())

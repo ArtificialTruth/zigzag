@@ -192,6 +192,9 @@ mod tests {
         for (_, label) in zigzag::machine::profile::LINKS {
             add(None, label, None, "src/machine/profile.rs");
         }
+        for m in zigzag::machine::bernina::Error::messages() {
+            add(None, m, None, "src/machine/bernina.rs");
+        }
         let protocol = "src/machine/protocol.rs";
         for b in 0..=u8::MAX {
             add(None, zigzag::machine::protocol::Status::from_byte(b).label(), None, protocol);

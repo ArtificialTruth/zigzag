@@ -74,11 +74,12 @@ pub fn hoop_id(h: Hoop) -> String {
 /// The ways ZigZag sends a design straight to a machine instead of by a
 /// file: what files and agents call each, and what people do. (A machine
 /// with one is offered Send; one without isn't.)
-pub const LINKS: [(&str, &str); 4] = [
+pub const LINKS: [(&str, &str); 5] = [
     ("skitch", "Bluetooth (Brother Skitch)"),
     ("brother-wlan", "Wi-Fi and USB cable (Brother, Baby Lock Wireless LAN)"),
     ("brother-wifi", "Wi-Fi (Brother Wireless LAN)"),
     ("brother-usb", "USB cable (Brother, Baby Lock)"),
+    ("bernina-usb", "USB cable (BERNINA, on Windows)"),
 ];
 
 /// The link named `name` (any case), as [`LINKS`] has it.

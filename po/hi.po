@@ -871,6 +871,118 @@ msgstr "वाई-फ़ाई (Brother Wireless LAN)"
 msgid "USB cable (Brother, Baby Lock)"
 msgstr "USB केबल (Brother, Baby Lock)"
 
+#: src/machine/profile.rs
+msgid "USB cable (BERNINA, on Windows)"
+msgstr "USB केबल (BERNINA, Windows पर)"
+
+#: src/machine/bernina.rs
+msgid "Can't reach the machine. Check that it's on and that its USB cable is plugged in, and that BERNINA's Universal Communication Server (installed with ARTlink) is running on this computer."
+msgstr "मशीन से संपर्क नहीं हो पाया। देखें कि मशीन चालू है, उसकी USB केबल लगी है और BERNINA का Universal Communication Server (ARTlink के साथ इंस्टॉल होता है) इस कंप्यूटर पर चल रहा है।"
+
+#: src/machine/bernina.rs
+msgid "Can't connect to BERNINA's Universal Communication Server on this computer: {error}. Restart the computer and try again."
+msgstr "इस कंप्यूटर पर BERNINA के Universal Communication Server से कनेक्ट नहीं हो पाया: {error}। कंप्यूटर रीस्टार्ट करें और फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't answer. Another program is probably using it: quit ARTlink and other BERNINA programs, then try again."
+msgstr "मशीन जवाब नहीं दे रही। शायद कोई दूसरा प्रोग्राम उसे इस्तेमाल कर रहा है: ARTlink और BERNINA के दूसरे प्रोग्राम बंद करें, फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine stopped answering, so nothing was sent. Check that it's on and not showing a message, then try again."
+msgstr "मशीन ने जवाब देना बंद कर दिया, इसलिए कुछ नहीं भेजा गया। देखें कि वह चालू है और कोई संदेश नहीं दिखा रही, फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost before the design was sent. Check the USB cable and try again."
+msgstr "डिज़ाइन भेजने से पहले मशीन से कनेक्शन टूट गया। USB केबल जाँचें और फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost while sending. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "भेजते समय मशीन से कनेक्शन टूट गया। पता नहीं कि डिज़ाइन पहुँचा या नहीं: दोबारा भेजने से पहले उसे मशीन पर देखें।"
+
+#: src/machine/bernina.rs
+msgid "The machine didn't confirm the design in time. It may or may not have arrived: look for it on the machine before sending it again."
+msgstr "मशीन ने समय पर डिज़ाइन की पुष्टि नहीं की। पता नहीं कि वह पहुँचा या नहीं: दोबारा भेजने से पहले उसे मशीन पर देखें।"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer to the design couldn't be read. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "डिज़ाइन पर मशीन का जवाब पढ़ा नहीं जा सका। पता नहीं कि डिज़ाइन पहुँचा या नहीं: दोबारा भेजने से पहले उसे मशीन पर देखें।"
+
+#: src/machine/bernina.rs
+msgid "The machine is set to sewing. Switch it to embroidery and try again."
+msgstr "मशीन सिलाई पर सेट है। उसे कढ़ाई पर बदलें और फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine isn't ready for embroidery (it reports “{mode}”). Switch it to embroidery and try again."
+msgstr "मशीन कढ़ाई के लिए तैयार नहीं है (वह “{mode}” बता रही है)। उसे कढ़ाई पर बदलें और फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine is busy. Wait until it's done, or stop what it's doing, then try again."
+msgstr "मशीन व्यस्त है। उसके काम पूरा करने तक रुकें, या उसे रोकें, फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "There's already a design called {name} on the machine, and ZigZag doesn't replace it. Send this one under another name."
+msgstr "मशीन पर {name} नाम का डिज़ाइन पहले से है और ZigZag उसे नहीं बदलता। इसे किसी दूसरे नाम से भेजें।"
+
+#: src/machine/bernina.rs
+msgid "The design has {count} stitches, more than the {limit} ZigZag sends to this machine. Split it into smaller designs."
+msgstr "डिज़ाइन में {count} स्टिच हैं, जबकि ZigZag इस मशीन पर ज़्यादा से ज़्यादा {limit} भेजता है। इसे छोटे डिज़ाइनों में बाँटें।"
+
+#: src/machine/bernina.rs
+msgid "The design has {count} color blocks, more than the {limit} ZigZag sends to this machine. Use fewer, or split the design."
+msgstr "डिज़ाइन में {count} रंग ब्लॉक हैं, जबकि ZigZag इस मशीन पर ज़्यादा से ज़्यादा {limit} भेजता है। कम रखें या डिज़ाइन को बाँटें।"
+
+#: src/machine/bernina.rs
+msgid "The design's file is too large to send. Split it into smaller designs."
+msgstr "डिज़ाइन की फ़ाइल भेजने के लिए बहुत बड़ी है। इसे छोटे डिज़ाइनों में बाँटें।"
+
+#: src/machine/bernina.rs src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "There's nothing to sew yet."
+msgstr "अभी सिलने के लिए कुछ नहीं है।"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design without saying why. Turn it off and on, then try again."
+msgstr "मशीन ने कारण बताए बिना डिज़ाइन लेने से मना कर दिया। उसे बंद करके चालू करें, फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "BERNINA's Universal Communication Server reported an error. Unplug the USB cable, plug it in again, and try again."
+msgstr "BERNINA के Universal Communication Server ने गड़बड़ी बताई। USB केबल निकालकर फिर लगाएँ और दोबारा कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer couldn't be read, so nothing was sent. This may be a model or firmware ZigZag doesn't know. Export the design to a USB stick instead."
+msgstr "मशीन का जवाब पढ़ा नहीं जा सका, इसलिए कुछ नहीं भेजा गया। शायद यह ऐसा मॉडल या फ़र्मवेयर है जिसे ZigZag नहीं जानता। इसके बजाय डिज़ाइन को USB स्टिक पर एक्सपोर्ट करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer was too long to be right, so nothing was sent. Turn the machine off and on, then try again."
+msgstr "मशीन का जवाब सही होने के लिए बहुत लंबा था, इसलिए कुछ नहीं भेजा गया। मशीन को बंद करके चालू करें, फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer came in several parts, which ZigZag can't read yet, so nothing was sent. Export the design to a USB stick instead."
+msgstr "मशीन का जवाब कई हिस्सों में आया, जिसे ZigZag अभी नहीं पढ़ सकता, इसलिए कुछ नहीं भेजा गया। इसके बजाय डिज़ाइन को USB स्टिक पर एक्सपोर्ट करें।"
+
+#: src/machine/bernina.rs src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
+msgid "Stopped"
+msgstr "बंद हुआ"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design (code {code}). Turn it off and on, then try again. If that doesn't help, export the design to a USB stick."
+msgstr "मशीन ने डिज़ाइन लेने से मना कर दिया (कोड {code})। उसे बंद करके चालू करें, फिर कोशिश करें। इससे बात न बने, तो डिज़ाइन को USB स्टिक पर एक्सपोर्ट करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't read the design (code {code}). Export it to a USB stick instead."
+msgstr "मशीन डिज़ाइन नहीं पढ़ सकी (कोड {code})। इसके बजाय उसे USB स्टिक पर एक्सपोर्ट करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't save the design (code {code}). Its memory may be full: make room on it, then try again."
+msgstr "मशीन डिज़ाइन सेव नहीं कर सकी (कोड {code})। शायद उसकी मेमोरी भरी है: जगह बनाएँ, फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't find the folder the design goes in (code {code}). Turn it off and on, then try again."
+msgstr "मशीन को डिज़ाइन का फ़ोल्डर नहीं मिला (कोड {code})। उसे बंद करके चालू करें, फिर कोशिश करें।"
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't take designs on the screen it's showing. Open the screen that shows the folders with designs on the machine and try again."
+msgstr "मशीन अभी दिख रही स्क्रीन पर डिज़ाइन नहीं लेती। मशीन पर डिज़ाइन के फ़ोल्डरों वाली स्क्रीन खोलें और फिर कोशिश करें।"
+
 #: src/machine/protocol.rs
 msgid "Needs homing"
 msgstr "होमिंग ज़रूरी है"
@@ -1050,10 +1162,6 @@ msgstr "धागा बदलने का इंतज़ार"
 #: src/machine/protocol.rs src/studio/rehearse.rs src/studio/sew.rs
 msgid "Paused"
 msgstr "रोका गया"
-
-#: src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
-msgid "Stopped"
-msgstr "बंद हुआ"
 
 #: src/machine/protocol.rs
 msgid "Moving the hoop clear"
@@ -9776,10 +9884,6 @@ msgid "Simulation"
 msgstr "सिमुलेशन"
 
 #: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
-msgid "There's nothing to sew yet."
-msgstr "अभी सिलने के लिए कुछ नहीं है।"
-
-#: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
 msgid "Too big for the hoop."
 msgstr "हूप के लिए बहुत बड़ा है।"
 
@@ -14067,6 +14171,10 @@ msgstr "केवल इस नेटवर्क पर पहुँच यो�
 msgid "Not found"
 msgstr "नहीं मिली"
 
+#: src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "This machine takes one design at a time."
+msgstr "यह मशीन एक बार में एक ही डिज़ाइन लेती है।"
+
 #: src/studio/wlan.rs
 msgid "Ejecting…"
 msgstr "इजेक्ट हो रहा है…"
@@ -14228,6 +14336,18 @@ msgid "Every address on this computer's network was asked whether it's a machine
 msgstr "इस कंप्यूटर के नेटवर्क के हर पते से पूछा गया कि क्या वह डिज़ाइन लेने वाली मशीन है। अभी-अभी खोजा गया नेटवर्क तुरंत जवाब देता है।"
 
 #: src/studio/wlan.rs
+msgid "USB cable · its name there: {name}"
+msgstr "USB केबल · मशीन पर नाम: {name}"
+
+#: src/studio/wlan.rs
+msgid "USB cable"
+msgstr "USB केबल"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the screen that shows the folders with designs, and quit ARTlink. Then Send."
+msgstr "मशीन पर डिज़ाइन के फ़ोल्डरों वाली स्क्रीन खोलें और ARTlink बंद करें। फिर “भेजें” दबाएँ।"
+
+#: src/studio/wlan.rs
 msgid "e.g. 192.168.1.50"
 msgstr "जैसे 192.168.1.50"
 
@@ -14286,12 +14406,16 @@ msgid "In its Wi-Fi pocket as {file}, sent as {sent}"
 msgstr "उसके Wi-Fi पॉकेट में {file} नाम से, {sent} के रूप में भेजा गया"
 
 #: src/studio/wlan.rs
-msgid "On the machine, open the designs from the computer and pick it."
-msgstr "मशीन पर कंप्यूटर से आए डिज़ाइन खोलें और इसे चुनें।"
+msgid "The design is open on the machine's screen."
+msgstr "डिज़ाइन मशीन की स्क्रीन पर खुला है।"
 
 #: src/studio/wlan.rs
 msgid "Thread the first color, hoop, and sew."
 msgstr "पहला रंग लगाएँ, हूप लगाएँ और सिलें।"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the designs from the computer and pick it."
+msgstr "मशीन पर कंप्यूटर से आए डिज़ाइन खोलें और इसे चुनें।"
 
 #: src/studio/wlan.rs
 msgid "Eject before unplugging the cable."
@@ -14320,6 +14444,10 @@ msgstr "इजेक्ट करें"
 #: src/studio/wlan.rs
 msgid "Couldn't eject it: {error}"
 msgstr "इजेक्ट नहीं हो सका: {error}"
+
+#: src/studio/wlan.rs
+msgid "Name on the machine"
+msgstr "मशीन पर नाम"
 
 #: src/studio/wlan.rs
 msgid "Didn't send: {error}"
@@ -14385,10 +14513,6 @@ msgstr "अभी ढूँढा जा रहा है…"
 #: src/studio/wlan.rs
 msgid "USB cable · {size} free"
 msgstr "USB केबल · {size} खाली"
-
-#: src/studio/wlan.rs
-msgid "USB cable"
-msgstr "USB केबल"
 
 #: src/studio/wlan.rs
 msgid "Test Connection"

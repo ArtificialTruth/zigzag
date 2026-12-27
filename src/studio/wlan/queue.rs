@@ -118,6 +118,15 @@ struct Transfer {
     device: Option<String>,
     wire: Wlan,
     drives: Arc<dyn Drives>,
+    bernina: ToBernina,
+}
+
+/// The way to a BERNINA, the design's name there, and why it didn't go.
+#[derive(Default)]
+struct ToBernina {
+    client: bernina::Client,
+    name: String,
+    error: Mutex<Option<bernina::Error>>,
 }
 
 impl Transfer {
@@ -242,7 +251,7 @@ impl Transfer {
             )?,
         };
         let mut files = vec![(self.format, bytes)];
-        if matches!(self.dest, Dest::Drive(_) | Dest::Stick(_)) {
+        if matches!(self.dest, Dest::Drive(_) | Dest::Stick(_) | Dest::Bernina) {
             files.extend(zigzag::formats::companions(&design, self.format));
         }
         Ok(files)
@@ -325,6 +334,18 @@ impl Transfer {
                 }
             }
             Dest::Stick(_) => unreachable!("Connect uses single-file receipts"),
+            Dest::Bernina => {
+                // (One at a time: see `start_queue`.)
+                for (i, (_, files)) in slots.into_iter().zip(ready) {
+                    let sent = bernina::Package::from_files(&self.bernina.name, files)
+                        .and_then(|design| self.bernina.client.send(&design, stop, || progress(i, SendStage::Sending)));
+                    results[i] = sent
+                        .as_ref()
+                        .map(|()| format!("{}.{}", self.bernina.name, self.format))
+                        .map_err(bernina::Error::shown);
+                    *self.bernina.error.lock().unwrap() = sent.err();
+                }
+            }
             Dest::Wifi(host) => {
                 // The Wi-Fi protocol accepts a single design per request.
                 // Finish its receipt before the next upload starts.
@@ -348,6 +369,16 @@ impl Transfer {
 impl Studio {
     pub(crate) fn browse_send_override(&self) -> Option<&str> {
         self.wlan.queue.as_ref()?.machine.as_deref()
+    }
+
+    /// The name of the first saved design to send, when that's what the
+    /// window is for.
+    pub(super) fn queued_stem(&self) -> Option<String> {
+        self.wlan.queue.as_ref()?.files.first().map(Source::stem)
+    }
+
+    pub(super) fn queued_several(&self) -> bool {
+        self.wlan.queue.as_ref().is_some_and(|q| q.files.len() > 1)
     }
 
     pub(crate) fn browse_send_open(&self) -> bool {
@@ -419,6 +450,11 @@ impl Studio {
                     1,
                 )
             }
+            // (It opens each on its screen, and takes no other there.)
+            Dest::Bernina if self.queued_several() => {
+                return Err(tr("This machine takes one design at a time.").into());
+            }
+            Dest::Bernina if self.sends_bernina() => ("exp", None, None, self.bernina_label(), 1),
             _ => return Err(missing()),
         };
         let mut batch = match &dest {
@@ -437,6 +473,11 @@ impl Studio {
             limits: self.ed.limits,
             wire: self.wlan.link(),
             drives: self.wlan.drives(),
+            bernina: ToBernina {
+                client: self.wlan.bernina,
+                name: self.wlan.bernina_name(&self.sent_stem()),
+                ..Default::default()
+            },
         };
         let from_cloud = self.wlan.queue.as_ref().is_some_and(|q| matches!(q.files.first(), Some(Source::Cloud(_))));
         let account = if from_cloud && !only_check {
@@ -603,7 +644,11 @@ impl Studio {
                                     finished: Instant::now(),
                                     to: transfer.dest.clone(),
                                     label: transfer.label.clone(),
-                                    name: format!("{}.{}", usb::machine_name(&stem), format),
+                                    name: if transfer.dest == Dest::Bernina {
+                                        format!("{}.{format}", transfer.bernina.name)
+                                    } else {
+                                        format!("{}.{}", usb::machine_name(&stem), format)
+                                    },
                                     result: result.clone().map(Some),
                                 });
                             }
@@ -625,6 +670,7 @@ impl Studio {
                 });
                 let mut s = shared.lock().unwrap();
                 s.sent = last;
+                s.end_bernina(transfer.bernina.error.lock().unwrap().take());
                 s.connect_batch = batch.map(Arc::new);
                 s.sending = None;
                 s.sending_stick = None;
@@ -692,6 +738,7 @@ mod tests {
             device: None,
             wire: Wlan::new(Arc::new(SimMachine::new("x"))),
             drives: Arc::new(SimDrives::new()),
+            bernina: Default::default(),
         };
         // 130 mm across: past the open design's hoop, inside the machine's.
         let svg = dir.join("two.svg");
@@ -814,6 +861,7 @@ mod review_0123 {
             device: None,
             wire: Wlan::new(Arc::new(SimMachine::new("sim"))),
             drives: Arc::new(SimDrives::new()),
+            bernina: Default::default(),
         }
     }
 

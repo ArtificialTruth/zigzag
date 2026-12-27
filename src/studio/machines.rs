@@ -140,7 +140,17 @@ pub(crate) fn shaped_hoop_name(h: Hoop) -> String {
 
 /// A link the Send to Machine window sends by (Wi-Fi, a USB cable).
 pub(crate) fn window_link(link: Option<&str>) -> bool {
-    matches!(link, Some("brother-wlan" | "brother-wifi" | "brother-usb"))
+    matches!(link, Some("brother-wlan" | "brother-wifi" | "brother-usb" | "bernina-usb"))
+}
+
+/// Whether a link works on this system: BERNINA's goes through its own
+/// Windows service. (Tests try it everywhere, on a pretend machine.)
+pub(crate) fn link_works_here(link: &str) -> bool {
+    link_works(link, cfg!(any(windows, test)))
+}
+
+pub(crate) fn link_works(link: &str, windows: bool) -> bool {
+    windows || link != "bernina-usb"
 }
 
 /// What the toolbar and File menu offer. An export never advertises a
@@ -209,6 +219,12 @@ impl Studio {
         window_link(self.direct_link())
     }
 
+    /// The document's machine is a BERNINA sent to through its maker's
+    /// service.
+    pub(crate) fn sends_bernina(&self) -> bool {
+        self.direct_link() == Some("bernina-usb")
+    }
+
     /// How the design goes straight to the document's machine (one of
     /// [`profile::LINKS`]), if it does. A document set up for no machine
     /// goes by the one new documents start on; with none chosen there
@@ -221,7 +237,7 @@ impl Studio {
         if self.machine.open || self.machine.sent.is_some() {
             return Some("skitch");
         }
-        self.send_profile()?.link
+        self.send_profile()?.link.filter(|l| link_works_here(l))
     }
 
     /// The document's machine by name (see `Workspace::machine_label`).
@@ -370,10 +386,11 @@ impl Studio {
     }
 
     fn listed_send_machine(&self, p: &Profile) -> bool {
+        let link = p.link.filter(|l| link_works_here(l));
         if self.browse_send_open() {
-            window_link(p.link) || self.paired_machine(&p.id)
+            window_link(link) || self.paired_machine(&p.id)
         } else {
-            p.link.is_some() || self.paired_machine(&p.id)
+            link.is_some() || self.paired_machine(&p.id)
         }
     }
 

@@ -871,6 +871,118 @@ msgstr "Wi-Fi（Brother Wireless LAN）"
 msgid "USB cable (Brother, Baby Lock)"
 msgstr "USB 线（Brother、Baby Lock）"
 
+#: src/machine/profile.rs
+msgid "USB cable (BERNINA, on Windows)"
+msgstr "USB 线（BERNINA，仅限 Windows）"
+
+#: src/machine/bernina.rs
+msgid "Can't reach the machine. Check that it's on and that its USB cable is plugged in, and that BERNINA's Universal Communication Server (installed with ARTlink) is running on this computer."
+msgstr "无法连接到机器。请检查机器是否已开启、USB 线是否插好，以及 BERNINA 的 Universal Communication Server（随 ARTlink 安装）是否正在这台电脑上运行。"
+
+#: src/machine/bernina.rs
+msgid "Can't connect to BERNINA's Universal Communication Server on this computer: {error}. Restart the computer and try again."
+msgstr "无法连接到这台电脑上 BERNINA 的 Universal Communication Server：{error}。请重启电脑后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't answer. Another program is probably using it: quit ARTlink and other BERNINA programs, then try again."
+msgstr "机器没有回应。可能有其他程序正在使用它：请退出 ARTlink 和其他 BERNINA 程序后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine stopped answering, so nothing was sent. Check that it's on and not showing a message, then try again."
+msgstr "机器停止回应，因此没有发送任何内容。请检查它是否已开启且没有显示提示信息，然后再试。"
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost before the design was sent. Check the USB cable and try again."
+msgstr "在发送图案之前与机器的连接已断开。请检查 USB 线后再试。"
+
+#: src/machine/bernina.rs
+msgid "The connection to the machine was lost while sending. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "发送过程中与机器的连接已断开。无法确定图案是否已送达：再次发送前请先在机器上查看。"
+
+#: src/machine/bernina.rs
+msgid "The machine didn't confirm the design in time. It may or may not have arrived: look for it on the machine before sending it again."
+msgstr "机器没有及时确认图案。无法确定是否已送达：再次发送前请先在机器上查看。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer to the design couldn't be read. The design may or may not have arrived: look for it on the machine before sending it again."
+msgstr "无法读取机器对图案的回应。无法确定图案是否已送达：再次发送前请先在机器上查看。"
+
+#: src/machine/bernina.rs
+msgid "The machine is set to sewing. Switch it to embroidery and try again."
+msgstr "机器处于缝纫模式。请切换到刺绣模式后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine isn't ready for embroidery (it reports “{mode}”). Switch it to embroidery and try again."
+msgstr "机器尚未准备好刺绣（它报告“{mode}”）。请切换到刺绣模式后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine is busy. Wait until it's done, or stop what it's doing, then try again."
+msgstr "机器正忙。请等它完成，或停止它正在做的事，然后再试。"
+
+#: src/machine/bernina.rs
+msgid "There's already a design called {name} on the machine, and ZigZag doesn't replace it. Send this one under another name."
+msgstr "机器上已有名为 {name} 的图案，ZigZag 不会替换它。请用其他名称发送。"
+
+#: src/machine/bernina.rs
+msgid "The design has {count} stitches, more than the {limit} ZigZag sends to this machine. Split it into smaller designs."
+msgstr "图案有 {count} 针，超过 ZigZag 向这台机器发送的上限 {limit} 针。请拆分成更小的图案。"
+
+#: src/machine/bernina.rs
+msgid "The design has {count} color blocks, more than the {limit} ZigZag sends to this machine. Use fewer, or split the design."
+msgstr "图案有 {count} 个色块，超过 ZigZag 向这台机器发送的上限 {limit} 个。请减少色块或拆分图案。"
+
+#: src/machine/bernina.rs
+msgid "The design's file is too large to send. Split it into smaller designs."
+msgstr "图案文件太大，无法发送。请拆分成更小的图案。"
+
+#: src/machine/bernina.rs src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "There's nothing to sew yet."
+msgstr "还没有可绣的内容。"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design without saying why. Turn it off and on, then try again."
+msgstr "机器拒绝了图案，但没有说明原因。请关闭机器再打开，然后再试。"
+
+#: src/machine/bernina.rs
+msgid "BERNINA's Universal Communication Server reported an error. Unplug the USB cable, plug it in again, and try again."
+msgstr "BERNINA 的 Universal Communication Server 报告了错误。请拔下 USB 线，重新插上后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer couldn't be read, so nothing was sent. This may be a model or firmware ZigZag doesn't know. Export the design to a USB stick instead."
+msgstr "无法读取机器的回应，因此没有发送任何内容。这可能是 ZigZag 不认识的型号或固件。请改为将图案导出到 U 盘。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer was too long to be right, so nothing was sent. Turn the machine off and on, then try again."
+msgstr "机器的回应过长，不可能正确，因此没有发送任何内容。请关闭机器再打开，然后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine's answer came in several parts, which ZigZag can't read yet, so nothing was sent. Export the design to a USB stick instead."
+msgstr "机器的回应分成了几部分，ZigZag 还无法读取，因此没有发送任何内容。请改为将图案导出到 U 盘。"
+
+#: src/machine/bernina.rs src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
+msgid "Stopped"
+msgstr "已停止"
+
+#: src/machine/bernina.rs
+msgid "The machine refused the design (code {code}). Turn it off and on, then try again. If that doesn't help, export the design to a USB stick."
+msgstr "机器拒绝了图案（代码 {code}）。请关闭机器再打开，然后再试。如果仍然不行，请将图案导出到 U 盘。"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't read the design (code {code}). Export it to a USB stick instead."
+msgstr "机器无法读取图案（代码 {code}）。请改为将它导出到 U 盘。"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't save the design (code {code}). Its memory may be full: make room on it, then try again."
+msgstr "机器无法保存图案（代码 {code}）。它的存储空间可能已满：请腾出空间后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine couldn't find the folder the design goes in (code {code}). Turn it off and on, then try again."
+msgstr "机器找不到存放图案的文件夹（代码 {code}）。请关闭机器再打开，然后再试。"
+
+#: src/machine/bernina.rs
+msgid "The machine doesn't take designs on the screen it's showing. Open the screen that shows the folders with designs on the machine and try again."
+msgstr "机器在当前显示的界面上不接收图案。请在机器上打开显示图案文件夹的界面，然后再试。"
+
 #: src/machine/protocol.rs
 msgid "Needs homing"
 msgstr "需要归位"
@@ -1050,10 +1162,6 @@ msgstr "等待换线"
 #: src/machine/protocol.rs src/studio/rehearse.rs src/studio/sew.rs
 msgid "Paused"
 msgstr "已暂停"
-
-#: src/machine/mod.rs src/machine/protocol.rs src/studio/browse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/connect/files.rs src/studio/wlan/connect/transfer.rs src/studio/wlan/queue.rs
-msgid "Stopped"
-msgstr "已停止"
 
 #: src/machine/protocol.rs
 msgid "Moving the hoop clear"
@@ -9651,10 +9759,6 @@ msgid "Simulation"
 msgstr "模拟"
 
 #: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
-msgid "There's nothing to sew yet."
-msgstr "还没有可绣的内容。"
-
-#: src/studio/rehearse.rs src/studio/sew.rs src/studio/wlan.rs src/studio/wlan/queue.rs
 msgid "Too big for the hoop."
 msgstr "超出绣框。"
 
@@ -13915,6 +14019,10 @@ msgstr "仅可在此网络访问"
 msgid "Not found"
 msgstr "未找到"
 
+#: src/studio/wlan.rs src/studio/wlan/queue.rs
+msgid "This machine takes one design at a time."
+msgstr "这台机器一次只接收一个图案。"
+
 #: src/studio/wlan.rs
 msgid "Ejecting…"
 msgstr "正在推出…"
@@ -14076,6 +14184,18 @@ msgid "Every address on this computer's network was asked whether it's a machine
 msgstr "已询问此电脑所在网络上的每个地址是否是可接收设计的机器。刚搜索过的网络会立即应答。"
 
 #: src/studio/wlan.rs
+msgid "USB cable · its name there: {name}"
+msgstr "USB 线 · 机器上的名称：{name}"
+
+#: src/studio/wlan.rs
+msgid "USB cable"
+msgstr "USB 线"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the screen that shows the folders with designs, and quit ARTlink. Then Send."
+msgstr "在机器上打开显示图案文件夹的界面，并退出 ARTlink，然后点“发送”。"
+
+#: src/studio/wlan.rs
 msgid "e.g. 192.168.1.50"
 msgstr "例如 192.168.1.50"
 
@@ -14133,12 +14253,16 @@ msgid "In its Wi-Fi pocket as {file}, sent as {sent}"
 msgstr "已作为 {file} 存入 Wi-Fi 口袋，以 {sent} 发送"
 
 #: src/studio/wlan.rs
-msgid "On the machine, open the designs from the computer and pick it."
-msgstr "在机器上打开来自电脑的图案并选择它。"
+msgid "The design is open on the machine's screen."
+msgstr "图案已在机器屏幕上打开。"
 
 #: src/studio/wlan.rs
 msgid "Thread the first color, hoop, and sew."
 msgstr "穿上第一种颜色的线，装好绣框，开始刺绣。"
+
+#: src/studio/wlan.rs
+msgid "On the machine, open the designs from the computer and pick it."
+msgstr "在机器上打开来自电脑的图案并选择它。"
 
 #: src/studio/wlan.rs
 msgid "Eject before unplugging the cable."
@@ -14167,6 +14291,10 @@ msgstr "推出"
 #: src/studio/wlan.rs
 msgid "Couldn't eject it: {error}"
 msgstr "无法推出：{error}"
+
+#: src/studio/wlan.rs
+msgid "Name on the machine"
+msgstr "机器上的名称"
 
 #: src/studio/wlan.rs
 msgid "Didn't send: {error}"
@@ -14232,10 +14360,6 @@ msgstr "仍在查找…"
 #: src/studio/wlan.rs
 msgid "USB cable · {size} free"
 msgstr "USB 线 · 可用 {size}"
-
-#: src/studio/wlan.rs
-msgid "USB cable"
-msgstr "USB 线"
 
 #: src/studio/wlan.rs
 msgid "Test Connection"

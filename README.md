@@ -33,8 +33,9 @@ command-line tool.
   Export a test area to try part of a design first.
 - **Opens** PES, PEC, DST, EXP, JEF, VP3, ZHS and CSE files, and **exports** PES, PEC,
   DST, EXP, JEF and VP3.
-- **Sends to machines:** a Brother Skitch (PP1) over Bluetooth, or a Brother or
-  Baby Lock machine over Wi-Fi or its USB cable.
+- **Sends to machines:** a Brother Skitch (PP1) over Bluetooth, a Brother or
+  Baby Lock machine over Wi-Fi or its USB cable, or a
+  [BERNINA B 590](docs/bernina.md) over its USB cable on Windows.
 
 See [every tool and stitch type](https://zigzag.diy/guides/tools/) in action.
 
@@ -166,6 +167,7 @@ The rest is in [Command line](docs/command-line.md).
 | [Satin Path](docs/satin-path.md) | Satins with stitch directions you draw |
 | [Stitch limits](docs/stitch-limits.md) | Check designs against a shop's limits |
 | [Machines](docs/machines.md) | Sending over Bluetooth, Wi-Fi and USB, and simulating a transfer |
+| [BERNINA over USB](docs/bernina.md) | Setting up a PC to send to a BERNINA B 590, and what to do if it doesn't work |
 | [Agents](docs/agents.md) | Connecting over MCP, and the tools |
 | [Command line](docs/command-line.md) | `zigzag`, and stitch settings in SVG layer names |
 | [Comparison](docs/comparison.md) | Beside Ink/Stitch and Hatch |
