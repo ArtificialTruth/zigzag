@@ -1,7 +1,7 @@
 name: Fork Windows build
 on:
   push:
-    branches: [mcp-chunked-replies]
+    branches: [mcp-chunked-replies, danish]
 permissions:
   contents: read
 jobs:
@@ -18,3 +18,9 @@ jobs:
           name: zigzag-studio-windows
           path: target/release/zigzag-studio.exe
           if-no-files-found: error
+  translations:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked --features gui --bin zigzag-studio language::
