@@ -4,7 +4,7 @@ On Windows, ZigZag can open a design straight on a BERNINA B 590, over its USB c
 
 It needs one free piece of BERNINA's own software on the PC: the **Universal Communication Server**, a small Windows service that passes messages between programs and the machine. It's installed together with BERNINA ARTlink 9.
 
-> Only the B 590 has been tried, on Windows 11: a small design was sent and opened on its screen. Sending from the finished app, designs over 20,000 bytes, and sewing a design sent this way haven't been tried yet. Other BERNINA machines may not work.
+> Only the B 590 has been tried, on Windows 11: a design sent from ZigZag opened on its screen. Designs over 20,000 bytes and sewing a design sent this way haven't been tried yet. Other BERNINA machines may not work.
 > ZigZag is not made or endorsed by BERNINA.
 
 ## 1. Install BERNINA's software

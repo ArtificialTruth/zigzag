@@ -116,10 +116,9 @@ machine refuses, its code is one of these:
 | 13 | file write | | |
 
 The messages were worked out for interoperability and are described at the
-top of `src/machine/bernina.rs`. Tried on a real B 590: a small design,
-refused on the wrong screen, then accepted and opened. Not tried yet:
-sending from the finished app, designs over 20,000 bytes, and sewing one
-sent this way.
+top of `src/machine/bernina.rs`. Tried on a real B 590: a design sent from
+ZigZag opened on its screen, and one was refused on the wrong screen. Not
+tried yet: designs over 20,000 bytes, and sewing one sent this way.
 
 ## Wi-Fi (Brother and Baby Lock Wireless LAN)
 
