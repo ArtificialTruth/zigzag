@@ -1,0 +1,20 @@
+name: Fork Windows build
+on:
+  push:
+    branches: [mcp-chunked-replies]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --locked --release --features gui,ble --bin zigzag-studio
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zigzag-studio-windows
+          path: target/release/zigzag-studio.exe
+          if-no-files-found: error
