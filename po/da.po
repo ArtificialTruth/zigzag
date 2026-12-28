@@ -12846,7 +12846,7 @@ msgstr "Op til"
 
 #: src/studio/trace_ui/controls.rs
 msgid "Ignore specks"
-msgstr "Ignorér småprikker"
+msgstr "Ignorér prikker"
 
 #: src/studio/trace_ui/controls.rs
 msgid "Adjust image"
